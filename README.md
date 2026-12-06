@@ -5,6 +5,15 @@ Projet EMSI — Développement Mobile 2026-2027.
 
 Responsables : [NOM ET PRÉNOM ÉTUDIANT 1] · [NOM ET PRÉNOM ÉTUDIANT 2]
 
+## Fichier APK
+
+L'APK prêt à installer se trouve ici : **[apk/AI-Calorie-Tracker.apk](apk/AI-Calorie-Tracker.apk)**
+(également disponible dans la section *Releases* du dépôt).
+
+Généré depuis Android Studio : *Build → Generate Bundle(s) / APK(s) → Generate APK(s)* (variante debug, signée avec la clé de debug).
+Installation : copier l'APK sur un téléphone Android 7.0+ et l'ouvrir (autoriser l'installation depuis des sources inconnues),
+ou `adb install AI-Calorie-Tracker.apk`.
+
 ## Écrans
 
 Home (dashboard) · Food Journal · Add Food · AI Scanner (mode démo) · Statistics · Profile & Goals
