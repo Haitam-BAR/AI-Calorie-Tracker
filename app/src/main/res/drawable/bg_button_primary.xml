@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : AI Calorie Tracker
+    Fichier : bg_button_primary.xml
+    Description : Sélecteur : bouton principal émeraude (normal, pressé, désactivé).
+    Responsable(s) :
+      - [NOM ET PRÉNOM ÉTUDIANT 1]
+      - [NOM ET PRÉNOM ÉTUDIANT 2]
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/primary_soft" />
+            <corners android:radius="@dimen/radius_m" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/primary_dark" />
+            <corners android:radius="@dimen/radius_m" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:angle="0" android:endColor="@color/primary_dark" android:startColor="@color/primary" />
+            <corners android:radius="@dimen/radius_m" />
+        </shape>
+    </item>
+</selector>

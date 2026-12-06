@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : AI Calorie Tracker
+    Fichier : activity_statistics.xml
+    Description : Statistiques — indicateurs clés, graphique 7 jours, répartition des macros, historique.
+    Responsable(s) :
+      - [NOM ET PRÉNOM ÉTUDIANT 1]
+      - [NOM ET PRÉNOM ÉTUDIANT 2]
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical"
+    tools:context=".activities.StatisticsActivity">
+
+    <include layout="@layout/view_toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/screen_padding"
+            android:paddingEnd="@dimen/screen_padding"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:id="@+id/text_period"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill"
+                android:drawablePadding="6dp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center_vertical"
+                android:paddingStart="10dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="5dp"
+                android:textColor="@color/primary_darker"
+                android:textSize="12.5sp"
+                app:drawableStartCompat="@drawable/ic_calendar"
+                app:drawableTint="@color/primary_dark"
+                tools:text="Last 7 days · Nov 30 – Dec 6" />
+
+            <!-- ===== Indicateurs clés (grille 2 x 2) ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <include
+                    android:id="@+id/kpi_average"
+                    layout="@layout/item_kpi"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="7dp"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/kpi_goals"
+                    layout="@layout/item_kpi"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="7dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/card_gap"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <include
+                    android:id="@+id/kpi_today"
+                    layout="@layout/item_kpi"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="7dp"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/kpi_protein"
+                    layout="@layout/item_kpi"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="7dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <!-- ===== Graphique en barres : 7 derniers jours ===== -->
+            <LinearLayout
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/card_gap"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.SectionTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/chart_calories_title" />
+
+                <TextView
+                    style="@style/Text.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/chart_calories_subtitle" />
+
+                <com.example.ai_tracker.views.BarChartView
+                    android:id="@+id/chart_calories"
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp"
+                    android:layout_marginTop="12dp" />
+            </LinearLayout>
+
+            <!-- ===== Répartition des macronutriments ===== -->
+            <LinearLayout
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/card_gap"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.SectionTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/chart_macros_title" />
+
+                <TextView
+                    style="@style/Text.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/chart_macros_subtitle" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="132dp"
+                        android:layout_height="132dp">
+
+                        <com.example.ai_tracker.views.DonutChartView
+                            android:id="@+id/chart_macros"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/text_donut_value"
+                                style="@style/Text.Title"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                tools:text="1,642" />
+
+                            <TextView
+                                style="@style/Text.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/total_kcal_center"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="20dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <include
+                            android:id="@+id/legend_protein"
+                            layout="@layout/item_legend" />
+
+                        <include
+                            android:id="@+id/legend_carbs"
+                            layout="@layout/item_legend" />
+
+                        <include
+                            android:id="@+id/legend_fat"
+                            layout="@layout/item_legend" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ===== Historique nutritionnel (TableLayout) ===== -->
+            <LinearLayout
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/card_gap"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.SectionTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="@string/history_title" />
+
+                <TableLayout
+                    android:id="@+id/table_history"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:divider="@drawable/bg_divider_inset"
+                    android:showDividers="middle"
+                    android:stretchColumns="*">
+
+                    <TableRow android:paddingBottom="8dp">
+
+                        <TextView
+                            style="@style/Text.Overline"
+                            android:text="@string/history_day" />
+
+                        <TextView
+                            style="@style/Text.Overline"
+                            android:gravity="end"
+                            android:text="@string/history_kcal" />
+
+                        <TextView
+                            style="@style/Text.Overline"
+                            android:gravity="end"
+                            android:text="@string/history_p" />
+
+                        <TextView
+                            style="@style/Text.Overline"
+                            android:gravity="end"
+                            android:text="@string/history_c" />
+
+                        <TextView
+                            style="@style/Text.Overline"
+                            android:gravity="end"
+                            android:text="@string/history_f" />
+
+                        <TextView
+                            style="@style/Text.Overline"
+                            android:gravity="end"
+                            android:text="@string/history_status" />
+                    </TableRow>
+                </TableLayout>
+
+                <TextView
+                    style="@style/Text.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/stats_rule"
+                    android:textColor="@color/text_tertiary"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/view_bottom_nav" />
+</LinearLayout>

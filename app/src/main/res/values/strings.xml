@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : AI Calorie Tracker
+    Fichier : strings.xml
+    Description : Tous les textes de l'interface, centralisés.
+    Responsable(s) :
+      - [NOM ET PRÉNOM ÉTUDIANT 1]
+      - [NOM ET PRÉNOM ÉTUDIANT 2]
+-->
+<resources>
+    <string name="app_name">AI Calorie Tracker</string>
+
+    <!-- ===== Navigation ===== -->
+    <string name="nav_home">Home</string>
+    <string name="nav_journal">Journal</string>
+    <string name="nav_add">Add</string>
+    <string name="nav_scanner">Scan</string>
+    <string name="nav_stats">Stats</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- ===== Titres des écrans (Toolbar) ===== -->
+    <string name="title_home">AI Calorie Tracker</string>
+    <string name="title_journal">Food Journal</string>
+    <string name="title_add_food">Add Food</string>
+    <string name="title_food_detail">Food details</string>
+    <string name="title_edit_entry">Edit entry</string>
+    <string name="title_scanner">AI Food Scanner</string>
+    <string name="title_statistics">Statistics</string>
+    <string name="title_profile">Profile &amp; Goals</string>
+
+    <!-- ===== Menus ===== -->
+    <string name="menu_settings">Settings</string>
+    <string name="menu_reset">Reset demo data</string>
+    <string name="menu_about">About</string>
+    <string name="menu_calendar">Pick a date</string>
+    <string name="menu_today">Go to today</string>
+    <string name="menu_delete_entry">Delete entry</string>
+    <string name="popup_edit">Edit quantity</string>
+    <string name="popup_duplicate_today">Copy to today</string>
+    <string name="popup_duplicate_tomorrow">Copy to next day</string>
+    <string name="popup_delete">Delete</string>
+    <string name="sort_name">Sort by name</string>
+    <string name="sort_calories_low">Lowest calories first</string>
+    <string name="sort_protein_high">Highest protein first</string>
+
+    <!-- ===== Dialogues ===== -->
+    <string name="dialog_delete_title">Delete this food?</string>
+    <string name="dialog_delete_message">%1$s (%2$s) will be removed from your journal. This cannot be undone.</string>
+    <string name="dialog_delete_confirm">Delete</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_reset_title">Reset all data?</string>
+    <string name="dialog_reset_message">Your journal and profile will be replaced by the original demo data. This cannot be undone.</string>
+    <string name="dialog_reset_confirm">Reset</string>
+    <string name="dialog_about_title">About AI Calorie Tracker</string>
+    <string name="dialog_about_message">Version 1.0 — EMSI Mobile Development project, 2026-2027.\n\nNative Android app built with Java and XML. Nutrition values come from a built-in database of %1$d foods (per 100 g).\n\nThe AI Scanner currently runs in demo mode: no recognition model is bundled, results are simulated from the photo\'s colours.</string>
+    <string name="dialog_ok">Got it</string>
+    <string name="toast_reset_done">Demo data restored</string>
+
+    <!-- ===== Dashboard ===== -->
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="greeting_format">%1$s, %2$s 👋</string>
+    <string name="hero_label">Daily calories</string>
+    <string name="hero_status_start">Ready to start</string>
+    <string name="hero_status_on_track">On track</string>
+    <string name="hero_status_reached">Goal reached ✓</string>
+    <string name="hero_status_over">Over goal</string>
+    <string name="kcal_left">kcal left</string>
+    <string name="kcal_over">kcal over</string>
+    <string name="kcal_unit">kcal</string>
+    <string name="stat_eaten">Eaten</string>
+    <string name="stat_goal">Goal</string>
+    <string name="stat_progress">Progress</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="kcal_unit_value">%1$s kcal</string>
+    <string name="macro_p_short">P %1$s</string>
+    <string name="macro_c_short">C %1$s</string>
+    <string name="macro_f_short">F %1$s</string>
+    <string name="meal_header_details">%1$s · P %2$s</string>
+    <string name="macros_title">Macronutrients</string>
+    <string name="macro_protein">Protein</string>
+    <string name="macro_carbs">Carbs</string>
+    <string name="macro_fat">Fat</string>
+    <string name="macro_of_goal">/ %1$s g</string>
+    <string name="quick_add_title">Add food</string>
+    <string name="quick_add_subtitle">Search %1$d foods</string>
+    <string name="quick_scan_title">AI Scanner</string>
+    <string name="quick_scan_subtitle">Snap &amp; estimate</string>
+    <string name="meals_title">Today\'s meals</string>
+    <string name="see_journal">See journal</string>
+    <string name="meal_empty_hint">Nothing logged yet</string>
+    <string name="meal_items_count">%1$d items</string>
+    <string name="meal_item_count_one">1 item</string>
+    <string name="insight_title">Daily insight</string>
+    <string name="insight_empty">Start your day by logging breakfast — consistent tracking is the #1 habit of people who reach their goals.</string>
+    <string name="insight_over">You are %1$s kcal above your goal. A 30-minute brisk walk burns about 150 kcal — and tomorrow is a new day.</string>
+    <string name="insight_protein">You still need %1$s g of protein. A grilled chicken breast (120 g) brings 37 g for only 198 kcal.</string>
+    <string name="insight_close">Almost there! %1$s kcal left — a Greek yogurt with berries fits perfectly.</string>
+    <string name="insight_dinner">%1$s kcal left for the rest of the day. Plan a balanced dinner: lean protein, vegetables and a portion of whole grains.</string>
+    <string name="insight_done">Goal reached with a great balance. Well done — keep this rhythm!</string>
+
+    <!-- ===== Repas ===== -->
+    <string name="meal_breakfast">Breakfast</string>
+    <string name="meal_lunch">Lunch</string>
+    <string name="meal_dinner">Dinner</string>
+    <string name="meal_snacks">Snacks</string>
+
+    <!-- ===== Journal ===== -->
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="previous_day">Previous day</string>
+    <string name="next_day">Next day</string>
+    <string name="journal_total">Total calories</string>
+    <string name="journal_of_goal">of %1$s kcal</string>
+    <string name="journal_remaining">%1$s kcal remaining</string>
+    <string name="journal_over">%1$s kcal over goal</string>
+    <string name="table_nutrient">Nutrient</string>
+    <string name="table_eaten">Eaten</string>
+    <string name="table_goal">Goal</string>
+    <string name="table_left">Left</string>
+    <string name="journal_empty_title">Your plate is empty</string>
+    <string name="journal_empty_message">No food logged for this day yet. Add your first meal or scan a photo to get started.</string>
+    <string name="journal_empty_add">Add food</string>
+    <string name="journal_meal_empty">Tap + to add food</string>
+    <string name="add_to_meal">Add to %1$s</string>
+    <string name="entry_details">%1$s · P %2$s · C %3$s · F %4$s</string>
+    <string name="entry_deleted">%1$s deleted</string>
+    <string name="entry_copied">Copied to %1$s</string>
+    <string name="scanned_badge">AI scan</string>
+
+    <!-- ===== Add Food ===== -->
+    <string name="search_hint">Search foods (e.g. chicken, rice…)</string>
+    <string name="category_all">All</string>
+    <string name="category_protein">Protein</string>
+    <string name="category_grains">Grains</string>
+    <string name="category_fruits">Fruits</string>
+    <string name="category_vegetables">Vegetables</string>
+    <string name="category_dairy">Dairy</string>
+    <string name="category_meals">Meals</string>
+    <string name="category_snacks">Snacks</string>
+    <string name="category_drinks">Drinks</string>
+    <string name="results_count">%1$d foods</string>
+    <string name="adding_to">Adding to %1$s · %2$s</string>
+    <string name="food_serving">%1$s (%2$s g)</string>
+    <string name="per_100g">%1$s kcal / 100 g</string>
+    <string name="search_empty_title">No food found</string>
+    <string name="search_empty_message">Try another keyword or category.</string>
+    <string name="sort">Sort</string>
+
+    <!-- ===== Détail aliment ===== -->
+    <string name="nutrition_per_100g">Nutrition facts · per 100 g</string>
+    <string name="nutrient_calories">Calories</string>
+    <string name="quantity">Quantity</string>
+    <string name="portion">Portion</string>
+    <string name="unit_grams">Grams (g)</string>
+    <string name="unit_serving">Serving · %1$s (%2$s g)</string>
+    <string name="unit_ounce">Ounce (28 g)</string>
+    <string name="select_meal">Meal</string>
+    <string name="total_for_portion">For %1$s</string>
+    <string name="add_to_journal">Add to journal</string>
+    <string name="save_changes">Save changes</string>
+    <string name="decrease">Decrease</string>
+    <string name="increase">Increase</string>
+    <string name="error_quantity">Enter a quantity between 1 and 2000 g</string>
+    <string name="toast_added">%1$s added to %2$s</string>
+    <string name="toast_updated">Entry updated</string>
+
+    <!-- ===== Scanner ===== -->
+    <string name="scanner_headline">Snap your meal</string>
+    <string name="scanner_subtitle">Pick a photo and get an instant nutrition estimate.</string>
+    <string name="scanner_demo_badge">Demo mode</string>
+    <string name="scanner_demo_notice">No recognition model is bundled yet. Results are simulated from the photo\'s dominant colours and matched to our food database — they are not real AI recognition.</string>
+    <string name="scanner_placeholder_title">Choose a photo of your meal</string>
+    <string name="scanner_placeholder_subtitle">Tap here or use the gallery button</string>
+    <string name="scanner_gallery">Gallery</string>
+    <string name="scanner_analyze">Analyze food</string>
+    <string name="scanner_analyze_again">Analyze again</string>
+    <string name="scanner_step_1">Detecting food regions…</string>
+    <string name="scanner_step_2">Estimating portion size…</string>
+    <string name="scanner_step_3">Computing nutrients…</string>
+    <string name="scanner_result_title">Analysis result</string>
+    <string name="scanner_confidence">Demo match %1$d%%</string>
+    <string name="scanner_estimated_portion">Estimated portion · %1$s (%2$s g)</string>
+    <string name="scanner_wrong">Not right? Search manually</string>
+    <string name="scanner_image_error">This image could not be opened. Please choose another one.</string>
+    <string name="scanner_pick_first">Choose a photo first</string>
+    <string name="how_it_works">How it works</string>
+    <string name="how_step_1_title">Pick</string>
+    <string name="how_step_1_text">a photo from your gallery</string>
+    <string name="how_step_2_title">Analyze</string>
+    <string name="how_step_2_text">to estimate food &amp; portion</string>
+    <string name="how_step_3_title">Log</string>
+    <string name="how_step_3_text">it to your journal in one tap</string>
+    <string name="estimated_calories">Estimated calories</string>
+
+    <!-- ===== Statistiques ===== -->
+    <string name="stats_period">Last 7 days · %1$s – %2$s</string>
+    <string name="stats_avg_calories">Daily average</string>
+    <string name="stats_goals_reached">Goals reached</string>
+    <string name="stats_today">Today</string>
+    <string name="stats_avg_protein">Avg. protein</string>
+    <string name="stats_days_format">%1$d / %2$d days</string>
+    <string name="stats_of_goal">%1$d%% of goal</string>
+    <string name="stats_logged_days">%1$d days logged</string>
+    <string name="stats_protein_goal">Goal %1$s g / day</string>
+    <string name="chart_calories_title">Calories per day</string>
+    <string name="chart_calories_subtitle">Green: goal reached · Red: over · Light: under</string>
+    <string name="chart_goal_label">Goal %1$s</string>
+    <string name="chart_macros_title">Macro distribution</string>
+    <string name="chart_macros_subtitle">Share of energy · last 7 days</string>
+    <string name="macro_legend">%1$s g · %2$d%%</string>
+    <string name="history_title">Nutrition history</string>
+    <string name="history_day">Day</string>
+    <string name="history_kcal">kcal</string>
+    <string name="history_p">P</string>
+    <string name="history_c">C</string>
+    <string name="history_f">F</string>
+    <string name="history_status">Goal</string>
+    <string name="status_reached">✓</string>
+    <string name="status_over">↑</string>
+    <string name="status_under">↓</string>
+    <string name="status_none">–</string>
+    <string name="stats_rule" formatted="false">A day counts as reached when calories are between 85% and 105% of the goal.</string>
+    <string name="total_kcal_center">avg kcal</string>
+
+    <!-- ===== Profil ===== -->
+    <string name="profile_summary">%1$d y · %2$s cm · %3$s kg</string>
+    <string name="bmi_label">BMI %1$s · %2$s</string>
+    <string name="weight_path">%1$s kg → %2$s kg</string>
+    <string name="bmi_underweight">Underweight</string>
+    <string name="bmi_normal">Healthy</string>
+    <string name="bmi_overweight">Overweight</string>
+    <string name="bmi_obese">Obese</string>
+    <string name="weight_to_go">%1$s kg to go</string>
+    <string name="weight_reached">Target reached 🎉</string>
+    <string name="section_personal">Personal information</string>
+    <string name="section_body">Body &amp; weight</string>
+    <string name="section_goal">Your goal</string>
+    <string name="section_nutrition">Daily nutrition targets</string>
+    <string name="section_preferences">Preferences</string>
+    <string name="label_name">Full name</string>
+    <string name="label_age">Age</string>
+    <string name="label_gender">Sex (for metabolism)</string>
+    <string name="gender_female">Female</string>
+    <string name="gender_male">Male</string>
+    <string name="label_height">Height (cm)</string>
+    <string name="label_weight">Current weight (kg)</string>
+    <string name="label_target_weight">Target weight (kg)</string>
+    <string name="label_activity">Activity level</string>
+    <string name="label_calories">Calories (kcal)</string>
+    <string name="label_protein">Protein (g)</string>
+    <string name="label_carbs">Carbs (g)</string>
+    <string name="label_fat">Fat (g)</string>
+    <string name="goal_weight_loss">Weight Loss</string>
+    <string name="goal_maintain">Maintain Weight</string>
+    <string name="goal_weight_gain">Weight Gain</string>
+    <string name="goal_loss_desc">−500 kcal</string>
+    <string name="goal_maintain_desc">Balanced</string>
+    <string name="goal_gain_desc">+300 kcal</string>
+    <string name="activity_sedentary">Sedentary (little or no exercise)</string>
+    <string name="activity_light">Lightly active (1–3 days/week)</string>
+    <string name="activity_moderate">Moderately active (3–5 days/week)</string>
+    <string name="activity_active">Very active (6–7 days/week)</string>
+    <string name="activity_very_active">Athlete (twice a day)</string>
+    <string name="auto_calories">Calculate targets automatically</string>
+    <string name="recommended_format">Recommended: %1$s kcal · P %2$s g · C %3$s g · F %4$s g</string>
+    <string name="apply_recommended">Apply</string>
+    <string name="show_tips">Show daily insights on dashboard</string>
+    <string name="meal_reminder">Daily meal reminder</string>
+    <string name="reminder_time">Reminder time</string>
+    <string name="save_profile">Save changes</string>
+    <string name="toast_profile_saved">Profile saved — targets updated</string>
+    <string name="error_required">Required</string>
+    <string name="error_range">Value out of range</string>
+    <string name="toast_fix_errors">Please check the highlighted fields</string>
+    <string name="macro_energy_check">Macros = %1$s kcal (%2$s target)</string>
+    <string name="notification_permission_denied">Notifications are disabled: the reminder will not be shown.</string>
+    <string name="reminder_scheduled">Reminder set for %1$s every day</string>
+
+    <!-- ===== Notifications ===== -->
+    <string name="reminder_channel_name">Meal reminders</string>
+    <string name="reminder_channel_desc">Daily reminder to log your meals</string>
+    <string name="reminder_title">Time to log your meal 🍽️</string>
+    <string name="reminder_text">Keep your streak going — it takes less than a minute.</string>
+
+    <!-- ===== Accessibilité ===== -->
+    <string name="cd_avatar">Open profile</string>
+    <string name="cd_more">More options</string>
+    <string name="cd_add_meal">Add food to this meal</string>
+    <string name="cd_food_photo">Selected meal photo</string>
+    <string name="cd_icon">Icon</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : AI Calorie Tracker
+    Fichier : popup_sort.xml
+    Description : PopupMenu de tri de la liste d'aliments.
+    Responsable(s) :
+      - [NOM ET PRÉNOM ÉTUDIANT 1]
+      - [NOM ET PRÉNOM ÉTUDIANT 2]
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/sort_name"
+            android:checked="true"
+            android:title="@string/sort_name" />
+        <item
+            android:id="@+id/sort_calories"
+            android:title="@string/sort_calories_low" />
+        <item
+            android:id="@+id/sort_protein"
+            android:title="@string/sort_protein_high" />
+    </group>
+</menu>

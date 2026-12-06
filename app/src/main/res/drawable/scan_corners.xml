@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : AI Calorie Tracker
+    Fichier : scan_corners.xml
+    Description : Vecteur : quatre coins lumineux du viseur du scanner.
+    Responsable(s) :
+      - [NOM ET PRÉNOM ÉTUDIANT 1]
+      - [NOM ET PRÉNOM ÉTUDIANT 2]
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:pathData="M3,22 L3,11 Q3,3 11,3 L22,3 M78,3 L89,3 Q97,3 97,11 L97,22 M97,78 L97,89 Q97,97 89,97 L78,97 M22,97 L11,97 Q3,97 3,89 L3,78"
+        android:strokeWidth="3"
+        android:strokeColor="@color/scan_line"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

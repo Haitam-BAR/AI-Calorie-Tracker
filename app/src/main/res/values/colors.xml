@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : AI Calorie Tracker
+    Fichier : colors.xml
+    Description : Palette de couleurs centralisée de l'application.
+    Responsable(s) :
+      - [NOM ET PRÉNOM ÉTUDIANT 1]
+      - [NOM ET PRÉNOM ÉTUDIANT 2]
+-->
+<resources>
+    <!-- Vert émeraude : couleur principale -->
+    <color name="primary">#10B981</color>
+    <color name="primary_dark">#047857</color>
+    <color name="primary_darker">#064E3B</color>
+    <!-- Vert clair : couleur secondaire -->
+    <color name="primary_light">#6EE7B7</color>
+    <color name="primary_soft">#D1FAE5</color>
+    <color name="primary_tint">#ECFDF5</color>
+
+    <!-- Fonds et surfaces (blanc cassé) -->
+    <color name="background">#F6F7F3</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F1F3EE</color>
+    <color name="stroke">#E7EAE4</color>
+    <color name="divider">#EEF1EB</color>
+    <color name="chart_track">#F0F2ED</color>
+
+    <!-- Textes (gris foncé) -->
+    <color name="text_primary">#1F2933</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="text_tertiary">#9CA3AF</color>
+    <color name="text_on_primary_muted">#CCFFFFFF</color>
+
+    <!-- Indicateurs nutritionnels -->
+    <color name="accent_orange">#F59E0B</color>
+    <color name="accent_orange_soft">#FEF3C7</color>
+    <color name="danger">#EF4444</color>
+    <color name="danger_soft">#FEE2E2</color>
+
+    <!-- Macronutriments -->
+    <color name="macro_protein">#10B981</color>
+    <color name="macro_protein_soft">#D1FAE5</color>
+    <color name="macro_carbs">#F59E0B</color>
+    <color name="macro_carbs_soft">#FEF3C7</color>
+    <color name="macro_fat">#8B5CF6</color>
+    <color name="macro_fat_soft">#EDE9FE</color>
+
+    <!-- Repas -->
+    <color name="meal_breakfast">#F59E0B</color>
+    <color name="meal_breakfast_soft">#FEF3C7</color>
+    <color name="meal_lunch">#10B981</color>
+    <color name="meal_lunch_soft">#D1FAE5</color>
+    <color name="meal_dinner">#6366F1</color>
+    <color name="meal_dinner_soft">#E0E7FF</color>
+    <color name="meal_snacks">#EC4899</color>
+    <color name="meal_snacks_soft">#FCE7F3</color>
+
+    <!-- Scanner (fond sombre premium) -->
+    <color name="scanner_bg_start">#0F3B2E</color>
+    <color name="scanner_bg_end">#06140F</color>
+    <color name="scanner_overlay">#B3061410</color>
+    <color name="scan_line">#34D399</color>
+
+    <!-- Divers -->
+    <color name="white">#FFFFFF</color>
+    <color name="white_15">#26FFFFFF</color>
+    <color name="white_25">#40FFFFFF</color>
+    <color name="ripple_light">#1A10B981</color>
+</resources>

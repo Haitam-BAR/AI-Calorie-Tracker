@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : AI Calorie Tracker
+    Fichier : menu_food_detail.xml
+    Description : Action de suppression de l'entrée (mode édition).
+    Responsable(s) :
+      - [NOM ET PRÉNOM ÉTUDIANT 1]
+      - [NOM ET PRÉNOM ÉTUDIANT 2]
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_delete_entry"
+        android:icon="@drawable/ic_delete"
+        android:title="@string/menu_delete_entry"
+        app:showAsAction="always" />
+</menu>

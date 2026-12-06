@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : AI Calorie Tracker
+    Fichier : attrs.xml
+    Description : Attributs XML personnalisés de la vue CircularProgressView.
+    Responsable(s) :
+      - [NOM ET PRÉNOM ÉTUDIANT 1]
+      - [NOM ET PRÉNOM ÉTUDIANT 2]
+-->
+<resources>
+    <declare-styleable name="CircularProgressView">
+        <attr name="cpv_strokeWidth" format="dimension" />
+        <attr name="cpv_trackColor" format="color" />
+        <attr name="cpv_progressColor" format="color" />
+        <attr name="cpv_overColor" format="color" />
+    </declare-styleable>
+</resources>

@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : AI Calorie Tracker
+    Fichier : header_journal_summary.xml
+    Description : En-tête du journal — total calorique du jour et tableau des macronutriments (TableLayout).
+    Responsable(s) :
+      - [NOM ET PRÉNOM ÉTUDIANT 1]
+      - [NOM ET PRÉNOM ÉTUDIANT 2]
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/screen_padding"
+    android:paddingEnd="@dimen/screen_padding"
+    android:paddingBottom="16dp">
+
+    <LinearLayout
+        style="@style/Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.Overline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/journal_total" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/text_total_kcal"
+                        style="@style/Text.Display"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        tools:text="1,161" />
+
+                    <TextView
+                        android:id="@+id/text_total_goal"
+                        style="@style/Text.Caption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginBottom="7dp"
+                        tools:text="of 1,730 kcal" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/text_total_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/bg_pill"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingStart="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="3dp"
+                    android:textColor="@color/primary_dark"
+                    android:textSize="12sp"
+                    tools:text="569 kcal remaining" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:layout_width="76dp"
+                android:layout_height="76dp">
+
+                <com.example.ai_tracker.views.CircularProgressView
+                    android:id="@+id/ring_journal"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:cpv_overColor="@color/danger"
+                    app:cpv_progressColor="@color/primary"
+                    app:cpv_strokeWidth="8dp"
+                    app:cpv_trackColor="@color/chart_track" />
+
+                <TextView
+                    android:id="@+id/text_ring_percent"
+                    style="@style/Text.Subtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:textStyle="bold"
+                    tools:text="67%" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="10dp"
+            android:background="@color/divider" />
+
+        <!-- TableLayout : tableau des macronutriments (consommé / objectif / restant) -->
+        <TableLayout
+            android:id="@+id/table_macros"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stretchColumns="1,2,3">
+
+            <TableRow android:paddingBottom="6dp">
+
+                <TextView
+                    style="@style/Text.Overline"
+                    android:text="@string/table_nutrient" />
+
+                <TextView
+                    style="@style/Text.Overline"
+                    android:gravity="end"
+                    android:text="@string/table_eaten" />
+
+                <TextView
+                    style="@style/Text.Overline"
+                    android:gravity="end"
+                    android:text="@string/table_goal" />
+
+                <TextView
+                    style="@style/Text.Overline"
+                    android:gravity="end"
+                    android:text="@string/table_left" />
+            </TableRow>
+
+            <TableRow android:paddingTop="6dp" android:paddingBottom="6dp">
+
+                <TextView
+                    style="@style/Text.Body"
+                    android:drawablePadding="8dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center_vertical"
+                    android:text="@string/macro_protein"
+                    app:drawableStartCompat="@drawable/bg_dot"
+                    app:drawableTint="@color/macro_protein" />
+
+                <TextView
+                    android:id="@+id/cell_protein_eaten"
+                    style="@style/Text.Body"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="end"
+                    tools:text="74 g" />
+
+                <TextView
+                    android:id="@+id/cell_protein_goal"
+                    style="@style/Text.Body.Secondary"
+                    android:gravity="end"
+                    tools:text="128 g" />
+
+                <TextView
+                    android:id="@+id/cell_protein_left"
+                    style="@style/Text.Body"
+                    android:gravity="end"
+                    tools:text="54 g" />
+            </TableRow>
+
+            <TableRow android:paddingTop="6dp" android:paddingBottom="6dp">
+
+                <TextView
+                    style="@style/Text.Body"
+                    android:drawablePadding="8dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center_vertical"
+                    android:text="@string/macro_carbs"
+                    app:drawableStartCompat="@drawable/bg_dot"
+                    app:drawableTint="@color/macro_carbs" />
+
+                <TextView
+                    android:id="@+id/cell_carbs_eaten"
+                    style="@style/Text.Body"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="end"
+                    tools:text="132 g" />
+
+                <TextView
+                    android:id="@+id/cell_carbs_goal"
+                    style="@style/Text.Body.Secondary"
+                    android:gravity="end"
+                    tools:text="185 g" />
+
+                <TextView
+                    android:id="@+id/cell_carbs_left"
+                    style="@style/Text.Body"
+                    android:gravity="end"
+                    tools:text="53 g" />
+            </TableRow>
+
+            <TableRow android:paddingTop="6dp">
+
+                <TextView
+                    style="@style/Text.Body"
+                    android:drawablePadding="8dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center_vertical"
+                    android:text="@string/macro_fat"
+                    app:drawableStartCompat="@drawable/bg_dot"
+                    app:drawableTint="@color/macro_fat" />
+
+                <TextView
+                    android:id="@+id/cell_fat_eaten"
+                    style="@style/Text.Body"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="end"
+                    tools:text="38 g" />
+
+                <TextView
+                    android:id="@+id/cell_fat_goal"
+                    style="@style/Text.Body.Secondary"
+                    android:gravity="end"
+                    tools:text="52 g" />
+
+                <TextView
+                    android:id="@+id/cell_fat_left"
+                    style="@style/Text.Body"
+                    android:gravity="end"
+                    tools:text="14 g" />
+            </TableRow>
+        </TableLayout>
+    </LinearLayout>
+</FrameLayout>

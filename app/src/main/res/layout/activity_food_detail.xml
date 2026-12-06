@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : AI Calorie Tracker
+    Fichier : activity_food_detail.xml
+    Description : Détails d'un aliment, saisie de quantité / portion / repas et calcul en temps réel.
+    Responsable(s) :
+      - [NOM ET PRÉNOM ÉTUDIANT 1]
+      - [NOM ET PRÉNOM ÉTUDIANT 2]
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical"
+    tools:context=".activities.FoodDetailActivity">
+
+    <include layout="@layout/view_toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/screen_padding"
+            android:paddingEnd="@dimen/screen_padding"
+            android:paddingBottom="20dp">
+
+            <!-- ===== En-tête de l'aliment ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:id="@+id/detail_emoji"
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:background="@drawable/bg_rounded_square"
+                    android:backgroundTint="@color/primary_tint"
+                    android:elevation="1dp"
+                    android:gravity="center"
+                    android:textSize="40sp"
+                    tools:text="🍗" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/detail_name"
+                        style="@style/Text.Headline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="22sp"
+                        tools:text="Chicken breast (grilled)" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/detail_category"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill"
+                            android:fontFamily="sans-serif-medium"
+                            android:paddingStart="10dp"
+                            android:paddingTop="3dp"
+                            android:paddingEnd="10dp"
+                            android:paddingBottom="3dp"
+                            android:textColor="@color/primary_dark"
+                            android:textSize="12sp"
+                            tools:text="🍗 Protein" />
+
+                        <TextView
+                            android:id="@+id/detail_per100"
+                            style="@style/Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_vertical"
+                            android:layout_marginStart="8dp"
+                            tools:text="165 kcal / 100 g" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ===== Résultat calculé en temps réel ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_hero"
+                android:elevation="6dp"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:id="@+id/result_for"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/text_on_primary_muted"
+                    android:textSize="13sp"
+                    tools:text="For 150 g" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/result_kcal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="@color/white"
+                        android:textSize="40sp"
+                        android:textStyle="bold"
+                        tools:text="248" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginBottom="9dp"
+                        android:text="@string/kcal_unit"
+                        android:textColor="@color/text_on_primary_muted"
+                        android:textSize="15sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_glass_box"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/macro_protein"
+                            android:textColor="@color/text_on_primary_muted"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/result_protein"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:textColor="@color/white"
+                            android:textSize="17sp"
+                            android:textStyle="bold"
+                            tools:text="47 g" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_glass_box"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/macro_carbs"
+                            android:textColor="@color/text_on_primary_muted"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/result_carbs"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:textColor="@color/white"
+                            android:textSize="17sp"
+                            android:textStyle="bold"
+                            tools:text="0 g" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_glass_box"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/macro_fat"
+                            android:textColor="@color/text_on_primary_muted"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/result_fat"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:textColor="@color/white"
+                            android:textSize="17sp"
+                            android:textStyle="bold"
+                            tools:text="5.4 g" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ===== Quantité, portion, repas ===== -->
+            <LinearLayout
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/card_gap"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/InputLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/quantity" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageButton
+                        android:id="@+id/button_minus"
+                        android:layout_width="@dimen/input_height"
+                        android:layout_height="@dimen/input_height"
+                        android:background="@drawable/bg_button_secondary"
+                        android:contentDescription="@string/decrease"
+                        android:src="@drawable/ic_remove"
+                        app:tint="@color/primary_dark" />
+
+                    <EditText
+                        android:id="@+id/edit_quantity"
+                        style="@style/Input"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/input_height"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:layout_weight="1"
+                        android:autofillHints=""
+                        android:gravity="center"
+                        android:hint="@string/quantity"
+                        android:imeOptions="actionDone"
+                        android:inputType="numberDecimal"
+                        android:maxLength="6"
+                        android:selectAllOnFocus="true"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <ImageButton
+                        android:id="@+id/button_plus"
+                        android:layout_width="@dimen/input_height"
+                        android:layout_height="@dimen/input_height"
+                        android:background="@drawable/bg_button_secondary"
+                        android:contentDescription="@string/increase"
+                        android:src="@drawable/ic_add"
+                        app:tint="@color/primary_dark" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/InputLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/portion" />
+
+                <Spinner
+                    android:id="@+id/spinner_unit"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:background="@drawable/bg_spinner"
+                    android:popupBackground="@drawable/bg_popup"
+                    android:spinnerMode="dropdown" />
+
+                <TextView
+                    style="@style/InputLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/select_meal" />
+
+                <!-- RadioGroup : choix du repas (segments) -->
+                <RadioGroup
+                    android:id="@+id/radio_meal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/radio_breakfast"
+                        style="@style/Segment"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="@string/meal_breakfast" />
+
+                    <RadioButton
+                        android:id="@+id/radio_lunch"
+                        style="@style/Segment"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="@string/meal_lunch" />
+
+                    <RadioButton
+                        android:id="@+id/radio_dinner"
+                        style="@style/Segment"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="@string/meal_dinner" />
+
+                    <RadioButton
+                        android:id="@+id/radio_snacks"
+                        style="@style/Segment"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/meal_snacks" />
+                </RadioGroup>
+
+                <TextView
+                    android:id="@+id/text_entry_date"
+                    style="@style/Text.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:drawablePadding="6dp"
+                    android:gravity="center_vertical"
+                    app:drawableStartCompat="@drawable/ic_calendar"
+                    app:drawableTint="@color/text_tertiary"
+                    tools:text="Sunday, 6 December" />
+            </LinearLayout>
+
+            <!-- ===== Valeurs nutritionnelles pour 100 g (TableLayout) ===== -->
+            <LinearLayout
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/card_gap"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.SectionTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/nutrition_per_100g" />
+
+                <TableLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:divider="@drawable/bg_divider_inset"
+                    android:showDividers="middle"
+                    android:stretchColumns="0">
+
+                    <TableRow android:paddingTop="10dp" android:paddingBottom="10dp">
+
+                        <TextView
+                            style="@style/Text.Body"
+                            android:drawablePadding="10dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/nutrient_calories"
+                            app:drawableStartCompat="@drawable/bg_dot"
+                            app:drawableTint="@color/accent_orange" />
+
+                        <TextView
+                            android:id="@+id/table_kcal"
+                            style="@style/Text.Body"
+                            android:fontFamily="sans-serif-medium"
+                            android:gravity="end"
+                            tools:text="165 kcal" />
+                    </TableRow>
+
+                    <TableRow android:paddingTop="10dp" android:paddingBottom="10dp">
+
+                        <TextView
+                            style="@style/Text.Body"
+                            android:drawablePadding="10dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/macro_protein"
+                            app:drawableStartCompat="@drawable/bg_dot"
+                            app:drawableTint="@color/macro_protein" />
+
+                        <TextView
+                            android:id="@+id/table_protein"
+                            style="@style/Text.Body"
+                            android:fontFamily="sans-serif-medium"
+                            android:gravity="end"
+                            tools:text="31 g" />
+                    </TableRow>
+
+                    <TableRow android:paddingTop="10dp" android:paddingBottom="10dp">
+
+                        <TextView
+                            style="@style/Text.Body"
+                            android:drawablePadding="10dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/macro_carbs"
+                            app:drawableStartCompat="@drawable/bg_dot"
+                            app:drawableTint="@color/macro_carbs" />
+
+                        <TextView
+                            android:id="@+id/table_carbs"
+                            style="@style/Text.Body"
+                            android:fontFamily="sans-serif-medium"
+                            android:gravity="end"
+                            tools:text="0 g" />
+                    </TableRow>
+
+                    <TableRow android:paddingTop="10dp" android:paddingBottom="4dp">
+
+                        <TextView
+                            style="@style/Text.Body"
+                            android:drawablePadding="10dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/macro_fat"
+                            app:drawableStartCompat="@drawable/bg_dot"
+                            app:drawableTint="@color/macro_fat" />
+
+                        <TextView
+                            android:id="@+id/table_fat"
+                            style="@style/Text.Body"
+                            android:fontFamily="sans-serif-medium"
+                            android:gravity="end"
+                            tools:text="3.6 g" />
+                    </TableRow>
+                </TableLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Barre d'action fixe en bas -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_bottom_nav"
+        android:elevation="16dp"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="14dp"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="14dp">
+
+        <Button
+            android:id="@+id/button_submit"
+            style="@style/Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/add_to_journal"
+            app:drawableStartCompat="@drawable/ic_check"
+            app:drawableTint="@color/white" />
+    </FrameLayout>
+</LinearLayout>

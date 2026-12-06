@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : AI Calorie Tracker
+    Fichier : bg_goal_option.xml
+    Description : Sélecteur : carte d'objectif (RadioButton) avec contour émeraude si cochée.
+    Responsable(s) :
+      - [NOM ET PRÉNOM ÉTUDIANT 1]
+      - [NOM ET PRÉNOM ÉTUDIANT 2]
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/primary_tint" />
+            <stroke android:width="2dp" android:color="@color/primary" />
+            <corners android:radius="@dimen/radius_m" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/surface" />
+            <stroke android:width="1.5dp" android:color="@color/stroke" />
+            <corners android:radius="@dimen/radius_m" />
+        </shape>
+    </item>
+</selector>
