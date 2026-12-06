@@ -3,8 +3,10 @@
  * Fichier : DonutChartView.java
  * Description : Graphique en anneau de répartition des macronutriments.
  * Responsable(s) :
- *   - [NOM ET PRÉNOM ÉTUDIANT 1]
- *   - [NOM ET PRÉNOM ÉTUDIANT 2]
+ *   - Haitam Barchichou
+ *   - Maha Elhouta
+ *   - Nour Labriki
+ *   - Sassi Soundouss
  */
 package com.example.ai_tracker.views;
 

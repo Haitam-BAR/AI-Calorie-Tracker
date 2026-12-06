@@ -3,8 +3,10 @@
  * Fichier : Constants.java
  * Description : Clés des extras d'Intent, des SharedPreferences et constantes globales.
  * Responsable(s) :
- *   - [NOM ET PRÉNOM ÉTUDIANT 1]
- *   - [NOM ET PRÉNOM ÉTUDIANT 2]
+ *   - Haitam Barchichou
+ *   - Maha Elhouta
+ *   - Nour Labriki
+ *   - Sassi Soundouss
  */
 package com.example.ai_tracker.utils;
 

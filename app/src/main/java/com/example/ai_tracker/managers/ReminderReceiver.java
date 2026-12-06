@@ -3,8 +3,10 @@
  * Fichier : ReminderReceiver.java
  * Description : Reçoit l'alarme quotidienne et affiche la notification de rappel de repas.
  * Responsable(s) :
- *   - [NOM ET PRÉNOM ÉTUDIANT 1]
- *   - [NOM ET PRÉNOM ÉTUDIANT 2]
+ *   - Haitam Barchichou
+ *   - Maha Elhouta
+ *   - Nour Labriki
+ *   - Sassi Soundouss
  */
 package com.example.ai_tracker.managers;
 

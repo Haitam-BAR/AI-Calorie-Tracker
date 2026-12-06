@@ -3,8 +3,10 @@
  * Fichier : FoodRecognizer.java
  * Description : Interface de reconnaissance d'aliments, prévue pour brancher plus tard une vraie IA.
  * Responsable(s) :
- *   - [NOM ET PRÉNOM ÉTUDIANT 1]
- *   - [NOM ET PRÉNOM ÉTUDIANT 2]
+ *   - Haitam Barchichou
+ *   - Maha Elhouta
+ *   - Nour Labriki
+ *   - Sassi Soundouss
  */
 package com.example.ai_tracker.managers;
 

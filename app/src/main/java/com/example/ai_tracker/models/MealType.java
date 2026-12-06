@@ -3,8 +3,10 @@
  * Fichier : MealType.java
  * Description : Les quatre types de repas du journal alimentaire.
  * Responsable(s) :
- *   - [NOM ET PRÉNOM ÉTUDIANT 1]
- *   - [NOM ET PRÉNOM ÉTUDIANT 2]
+ *   - Haitam Barchichou
+ *   - Maha Elhouta
+ *   - Nour Labriki
+ *   - Sassi Soundouss
  */
 package com.example.ai_tracker.models;
 

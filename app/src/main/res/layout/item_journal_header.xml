@@ -4,8 +4,10 @@
     Fichier : item_journal_header.xml
     Description : Ligne d'en-tête d'un repas dans le journal (icône, nom, total, bouton +).
     Responsable(s) :
-      - [NOM ET PRÉNOM ÉTUDIANT 1]
-      - [NOM ET PRÉNOM ÉTUDIANT 2]
+      - Haitam Barchichou
+      - Maha Elhouta
+      - Nour Labriki
+      - Sassi Soundouss
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

@@ -4,8 +4,10 @@
     Fichier : activity_add_food.xml
     Description : Recherche d'aliments — barre de recherche, catégories et liste (ListView).
     Responsable(s) :
-      - [NOM ET PRÉNOM ÉTUDIANT 1]
-      - [NOM ET PRÉNOM ÉTUDIANT 2]
+      - Haitam Barchichou
+      - Maha Elhouta
+      - Nour Labriki
+      - Sassi Soundouss
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

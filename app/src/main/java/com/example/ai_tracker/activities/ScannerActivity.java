@@ -3,8 +3,10 @@
  * Fichier : ScannerActivity.java
  * Description : AI Food Scanner : choix d'une photo, analyse (simulée), résultat et ajout au journal.
  * Responsable(s) :
- *   - [NOM ET PRÉNOM ÉTUDIANT 1]
- *   - [NOM ET PRÉNOM ÉTUDIANT 2]
+ *   - Haitam Barchichou
+ *   - Maha Elhouta
+ *   - Nour Labriki
+ *   - Sassi Soundouss
  */
 package com.example.ai_tracker.activities;
 

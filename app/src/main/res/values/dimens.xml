@@ -4,8 +4,10 @@
     Fichier : dimens.xml
     Description : Dimensions communes (espacements, rayons, tailles de texte).
     Responsable(s) :
-      - [NOM ET PRÉNOM ÉTUDIANT 1]
-      - [NOM ET PRÉNOM ÉTUDIANT 2]
+      - Haitam Barchichou
+      - Maha Elhouta
+      - Nour Labriki
+      - Sassi Soundouss
 -->
 <resources>
     <dimen name="screen_padding">20dp</dimen>

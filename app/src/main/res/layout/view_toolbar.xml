@@ -4,8 +4,10 @@
     Fichier : view_toolbar.xml
     Description : Toolbar commune (titre de l'écran et actions du menu).
     Responsable(s) :
-      - [NOM ET PRÉNOM ÉTUDIANT 1]
-      - [NOM ET PRÉNOM ÉTUDIANT 2]
+      - Haitam Barchichou
+      - Maha Elhouta
+      - Nour Labriki
+      - Sassi Soundouss
 -->
 <androidx.appcompat.widget.Toolbar xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

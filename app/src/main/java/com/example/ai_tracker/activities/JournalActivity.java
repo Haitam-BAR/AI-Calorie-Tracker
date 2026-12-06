@@ -3,8 +3,10 @@
  * Fichier : JournalActivity.java
  * Description : Journal alimentaire : sélection de date, repas, modification et suppression d'aliments.
  * Responsable(s) :
- *   - [NOM ET PRÉNOM ÉTUDIANT 1]
- *   - [NOM ET PRÉNOM ÉTUDIANT 2]
+ *   - Haitam Barchichou
+ *   - Maha Elhouta
+ *   - Nour Labriki
+ *   - Sassi Soundouss
  */
 package com.example.ai_tracker.activities;
 

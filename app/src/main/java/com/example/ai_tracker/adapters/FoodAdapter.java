@@ -3,8 +3,10 @@
  * Fichier : FoodAdapter.java
  * Description : ArrayAdapter affichant les aliments de la base dans la ListView de recherche.
  * Responsable(s) :
- *   - [NOM ET PRÉNOM ÉTUDIANT 1]
- *   - [NOM ET PRÉNOM ÉTUDIANT 2]
+ *   - Haitam Barchichou
+ *   - Maha Elhouta
+ *   - Nour Labriki
+ *   - Sassi Soundouss
  */
 package com.example.ai_tracker.adapters;
 

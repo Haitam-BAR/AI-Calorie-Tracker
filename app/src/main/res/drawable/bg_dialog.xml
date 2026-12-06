@@ -4,8 +4,10 @@
     Fichier : bg_dialog.xml
     Description : Shape XML : fond arrondi des boîtes de dialogue.
     Responsable(s) :
-      - [NOM ET PRÉNOM ÉTUDIANT 1]
-      - [NOM ET PRÉNOM ÉTUDIANT 2]
+      - Haitam Barchichou
+      - Maha Elhouta
+      - Nour Labriki
+      - Sassi Soundouss
 -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android" android:inset="16dp">
     <shape android:shape="rectangle">

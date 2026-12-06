@@ -3,7 +3,7 @@
 Application Android native de suivi des calories, en **Java + XML** (sans Kotlin, Compose ni WebView).
 Projet EMSI — Développement Mobile 2026-2027.
 
-Responsables : [NOM ET PRÉNOM ÉTUDIANT 1] · [NOM ET PRÉNOM ÉTUDIANT 2]
+Responsables : Haitam Barchichou · Maha Elhouta · Nour Labriki · Sassi Soundouss
 
 ## Fichier APK
 

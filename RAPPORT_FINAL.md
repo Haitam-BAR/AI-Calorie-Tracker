@@ -1,7 +1,7 @@
 # AI Calorie Tracker — Rapport final
 
 Projet EMSI · Développement Mobile 2026-2027
-Responsables : [NOM ET PRÉNOM ÉTUDIANT 1] · [NOM ET PRÉNOM ÉTUDIANT 2]
+Responsables : Haitam Barchichou · Maha Elhouta · Nour Labriki · Sassi Soundouss
 
 Application Android native, **100 % Java + XML** (aucun Kotlin, Compose, WebView ni serveur).
 Package : `com.example.ai_tracker` · minSdk 24 · targetSdk / compileSdk 37 · AGP 9.5.3 · Gradle 9.6.0.
@@ -116,7 +116,7 @@ Au premier lancement, des données de démo **déterministes** sont créées : 6
 | Shape XML personnalisés | `bg_card`, `bg_card_hero`, `bg_button_primary`, `bg_scan_frame`, `bg_chip`, `bg_segment`, etc. (75 drawables) |
 | Cycle de vie | `MainActivity` redéfinit onStart, onResume, onPause, onStop et onDestroy, avec commentaires et logs |
 
-Ressources centralisées dans `colors.xml`, `strings.xml`, `dimens.xml` et `themes.xml` (styles de texte, cartes, boutons, champs). Chaque fichier Java et XML créé porte l'en-tête demandé (noms à compléter).
+Ressources centralisées dans `colors.xml`, `strings.xml`, `dimens.xml` et `themes.xml` (styles de texte, cartes, boutons, champs). Chaque fichier Java et XML créé porte l'en-tête demandé (projet, fichier, description, responsables).
 
 ---
 
@@ -199,4 +199,3 @@ Ressources centralisées dans `colors.xml`, `strings.xml`, `dimens.xml` et `them
 - Le rappel quotidien est inexact (AlarmManager, économie de batterie) et doit être reprogrammé après un redémarrage du téléphone (pas de BOOT_COMPLETED).
 - Interface en anglais (textes centralisés dans `strings.xml`, donc traduisibles via `values-fr/strings.xml`).
 - Base de 47 aliments, valeurs moyennes pour 100 g ; pas d'aliments personnalisés.
-- Les noms des responsables sont encore des espaces réservés dans les en-têtes de fichiers.

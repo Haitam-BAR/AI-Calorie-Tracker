@@ -3,8 +3,10 @@
  * Fichier : ReminderManager.java
  * Description : Planification du rappel quotidien de repas avec AlarmManager.
  * Responsable(s) :
- *   - [NOM ET PRÉNOM ÉTUDIANT 1]
- *   - [NOM ET PRÉNOM ÉTUDIANT 2]
+ *   - Haitam Barchichou
+ *   - Maha Elhouta
+ *   - Nour Labriki
+ *   - Sassi Soundouss
  */
 package com.example.ai_tracker.managers;
 

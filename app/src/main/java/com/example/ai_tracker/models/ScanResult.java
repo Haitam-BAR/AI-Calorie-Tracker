@@ -3,8 +3,10 @@
  * Fichier : ScanResult.java
  * Description : Résultat d'une analyse du scanner (aliment estimé, portion, indice de confiance).
  * Responsable(s) :
- *   - [NOM ET PRÉNOM ÉTUDIANT 1]
- *   - [NOM ET PRÉNOM ÉTUDIANT 2]
+ *   - Haitam Barchichou
+ *   - Maha Elhouta
+ *   - Nour Labriki
+ *   - Sassi Soundouss
  */
 package com.example.ai_tracker.models;
 

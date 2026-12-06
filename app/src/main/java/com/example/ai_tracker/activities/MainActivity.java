@@ -3,8 +3,10 @@
  * Fichier : MainActivity.java
  * Description : Interface principale — Dashboard : calories, macronutriments, repas du jour et conseils.
  * Responsable(s) :
- *   - [NOM ET PRÉNOM ÉTUDIANT 1]
- *   - [NOM ET PRÉNOM ÉTUDIANT 2]
+ *   - Haitam Barchichou
+ *   - Maha Elhouta
+ *   - Nour Labriki
+ *   - Sassi Soundouss
  */
 package com.example.ai_tracker.activities;
 

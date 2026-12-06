@@ -4,8 +4,10 @@
     Fichier : slide_up.xml
     Description : Animation : élément qui glisse vers le haut en apparaissant.
     Responsable(s) :
-      - [NOM ET PRÉNOM ÉTUDIANT 1]
-      - [NOM ET PRÉNOM ÉTUDIANT 2]
+      - Haitam Barchichou
+      - Maha Elhouta
+      - Nour Labriki
+      - Sassi Soundouss
 -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
     android:duration="320"

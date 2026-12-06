@@ -4,8 +4,10 @@
     Fichier : strings.xml
     Description : Tous les textes de l'interface, centralisés.
     Responsable(s) :
-      - [NOM ET PRÉNOM ÉTUDIANT 1]
-      - [NOM ET PRÉNOM ÉTUDIANT 2]
+      - Haitam Barchichou
+      - Maha Elhouta
+      - Nour Labriki
+      - Sassi Soundouss
 -->
 <resources>
     <string name="app_name">AI Calorie Tracker</string>

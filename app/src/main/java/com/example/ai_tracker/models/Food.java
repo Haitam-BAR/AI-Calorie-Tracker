@@ -3,8 +3,10 @@
  * Fichier : Food.java
  * Description : Modèle d'un aliment : valeurs nutritionnelles pour 100 g et portion de référence.
  * Responsable(s) :
- *   - [NOM ET PRÉNOM ÉTUDIANT 1]
- *   - [NOM ET PRÉNOM ÉTUDIANT 2]
+ *   - Haitam Barchichou
+ *   - Maha Elhouta
+ *   - Nour Labriki
+ *   - Sassi Soundouss
  */
 package com.example.ai_tracker.models;
 

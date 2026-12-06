@@ -4,8 +4,10 @@
     Fichier : attrs.xml
     Description : Attributs XML personnalisés de la vue CircularProgressView.
     Responsable(s) :
-      - [NOM ET PRÉNOM ÉTUDIANT 1]
-      - [NOM ET PRÉNOM ÉTUDIANT 2]
+      - Haitam Barchichou
+      - Maha Elhouta
+      - Nour Labriki
+      - Sassi Soundouss
 -->
 <resources>
     <declare-styleable name="CircularProgressView">
