@@ -1,63 +1,49 @@
 /*
  * Projet : AI Calorie Tracker
  * Fichier : FoodEntry.java
- * Description : Entrée du journal : un aliment, une quantité, un repas et une date.
- * Responsable(s) :
- *   - Haitam Barchichou
- *   - Maha Elhouta
- *   - Nour Labriki
- *   - Sassi Soundouss
+ * Description : Un aliment mangé (jour, repas, quantité).
+ * Responsable : Sassi Soundous
  */
 package com.example.ai_tracker.models;
 
-/**
- * Aliment consommé et enregistré dans le journal.
- * La date est stockée sous forme de clé "yyyy-MM-dd" pour simplifier
- * le regroupement par jour et la persistance.
- */
+import com.example.ai_tracker.managers.FoodDatabase;
+
+import java.time.LocalTime;
+
+/** Un aliment mangé : quel aliment, quel jour, quel repas et quelle quantité. */
 public class FoodEntry {
 
-    private final long id;
-    private final Food food;
-    private final String dateKey;
-    private MealType mealType;
-    private double grams;
-    private final EntrySource source;
-    private final long createdAt;
+    private final int id;
+    private final int foodId;
+    private final String date;   // format "2026-12-26"
+    private final int meal;      // 0 = petit-déjeuner, 1 = déjeuner, 2 = dîner, 3 = snacks
+    private final int grams;
 
-    public FoodEntry(long id, Food food, String dateKey, MealType mealType,
-                     double grams, EntrySource source, long createdAt) {
+    public FoodEntry(int id, int foodId, String date, int meal, int grams) {
         this.id = id;
-        this.food = food;
-        this.dateKey = dateKey;
-        this.mealType = mealType;
+        this.foodId = foodId;
+        this.date = date;
+        this.meal = meal;
         this.grams = grams;
-        this.source = source;
-        this.createdAt = createdAt;
     }
 
-    /** Valeurs nutritionnelles calculées à partir de la quantité réelle. */
-    public NutritionTotals getNutrition() {
-        return food.nutritionFor(grams);
+    public int getId() { return id; }
+    public String getDate() { return date; }
+    public int getMeal() { return meal; }
+    public int getGrams() { return grams; }
+    public Food getFood() { return FoodDatabase.getById(foodId); }
+
+    public int getCalories() { return getFood().getCalories(grams); }
+    public int getProtein() { return getFood().getProtein(grams); }
+    public int getCarbs() { return getFood().getCarbs(grams); }
+    public int getFat() { return getFood().getFat(grams); }
+
+    /** Repas proposé selon l'heure actuelle. */
+    public static int getMealForNow() {
+        int hour = LocalTime.now().getHour();
+        if (hour < 11) return 0;
+        if (hour < 15) return 1;
+        if (hour < 18) return 3;
+        return 2;
     }
-
-    public double getCalories() { return food.caloriesFor(grams); }
-
-    public long getId() { return id; }
-
-    public Food getFood() { return food; }
-
-    public String getDateKey() { return dateKey; }
-
-    public MealType getMealType() { return mealType; }
-
-    public void setMealType(MealType mealType) { this.mealType = mealType; }
-
-    public double getGrams() { return grams; }
-
-    public void setGrams(double grams) { this.grams = grams; }
-
-    public EntrySource getSource() { return source; }
-
-    public long getCreatedAt() { return createdAt; }
 }

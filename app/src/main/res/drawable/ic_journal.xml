@@ -3,11 +3,7 @@
     Projet : AI Calorie Tracker
     Fichier : ic_journal.xml
     Description : Icône : journal alimentaire.
-    Responsable(s) :
-      - Haitam Barchichou
-      - Maha Elhouta
-      - Nour Labriki
-      - Sassi Soundouss
+    Responsable : Haitam Barchichou, Maha Elhouta, Nour Labriki, Sassi Soundous
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
@@ -15,6 +11,6 @@
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:fillColor="@color/text_primary"
+        android:fillColor="@color/text_dark"
         android:pathData="M17,10H7v2h10v-2zM19,3h-1V1h-2v2H8V1H6v2H5c-1.11,0 -1.99,0.9 -1.99,2L3,19c0,1.1 0.89,2 2,2h14c1.1,0 2,-0.9 2,-2V5c0,-1.1 -0.9,-2 -2,-2zM19,19H5V8h14v11zM14,14H7v2h7v-2z" />
 </vector>

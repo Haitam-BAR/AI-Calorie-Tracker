@@ -1,12 +1,8 @@
 /*
  * Projet : AI Calorie Tracker
  * Fichier : FoodAdapter.java
- * Description : ArrayAdapter affichant les aliments de la base dans la ListView de recherche.
- * Responsable(s) :
- *   - Haitam Barchichou
- *   - Maha Elhouta
- *   - Nour Labriki
- *   - Sassi Soundouss
+ * Description : Lignes de la liste des aliments.
+ * Responsable : Maha Elhouta
  */
 package com.example.ai_tracker.adapters;
 
@@ -21,63 +17,35 @@ import androidx.annotation.NonNull;
 
 import com.example.ai_tracker.R;
 import com.example.ai_tracker.models.Food;
-import com.example.ai_tracker.utils.FormatUtils;
 
-import java.util.List;
+import java.util.ArrayList;
 
-/**
- * Adapter personnalisé : chaque ligne affiche l'emoji, le nom, la portion de
- * référence, les macronutriments et les calories de cette portion.
- * Utilise le patron ViewHolder pour recycler les vues.
- */
+/** Transforme chaque aliment en une ligne de la ListView (écran Add Food). */
 public class FoodAdapter extends ArrayAdapter<Food> {
 
-    private final LayoutInflater inflater;
-
-    public FoodAdapter(@NonNull Context context, @NonNull List<Food> foods) {
-        super(context, R.layout.item_food, foods);
-        inflater = LayoutInflater.from(context);
+    public FoodAdapter(Context context, ArrayList<Food> foods) {
+        super(context, R.layout.item_row, foods);
     }
 
+    /** Appelée par la ListView pour chaque ligne visible. */
     @NonNull
     @Override
-    public View getView(int position, View convertView, @NonNull ViewGroup parent) {
-        ViewHolder holder;
-        if (convertView == null) {
-            convertView = inflater.inflate(R.layout.item_food, parent, false);
-            holder = new ViewHolder(convertView);
-            convertView.setTag(holder);
-        } else {
-            holder = (ViewHolder) convertView.getTag();
+    public View getView(int position, View row, @NonNull ViewGroup parent) {
+        if (row == null) {   // sinon on réutilise une ancienne ligne
+            row = LayoutInflater.from(getContext()).inflate(R.layout.item_row, parent, false);
         }
-
         Food food = getItem(position);
-        if (food != null) {
-            double g = food.getServingGrams();
-            holder.emoji.setText(food.getEmoji());
-            holder.name.setText(food.getName());
-            holder.serving.setText(getContext().getString(R.string.food_serving,
-                    food.getServingLabel(), FormatUtils.number(g)));
-            holder.protein.setText(getContext().getString(R.string.macro_p_short, FormatUtils.number(food.proteinFor(g))));
-            holder.carbs.setText(getContext().getString(R.string.macro_c_short, FormatUtils.number(food.carbsFor(g))));
-            holder.fat.setText(getContext().getString(R.string.macro_f_short, FormatUtils.number(food.fatFor(g))));
-            holder.kcal.setText(FormatUtils.kcal(food.caloriesFor(g)));
-        }
-        return convertView;
-    }
+        int grams = food.getServingGrams();
 
-    /** Références vers les vues d'une ligne (évite les findViewById répétés). */
-    private static class ViewHolder {
-        final TextView emoji, name, serving, protein, carbs, fat, kcal;
+        TextView emoji = row.findViewById(R.id.text_emoji);
+        TextView name = row.findViewById(R.id.text_name);
+        TextView details = row.findViewById(R.id.text_details);
+        TextView calories = row.findViewById(R.id.text_calories);
 
-        ViewHolder(View v) {
-            emoji = v.findViewById(R.id.food_emoji);
-            name = v.findViewById(R.id.food_name);
-            serving = v.findViewById(R.id.food_serving);
-            protein = v.findViewById(R.id.food_protein);
-            carbs = v.findViewById(R.id.food_carbs);
-            fat = v.findViewById(R.id.food_fat);
-            kcal = v.findViewById(R.id.food_kcal);
-        }
+        emoji.setText(food.getEmoji());
+        name.setText(food.getName());
+        details.setText(getContext().getString(R.string.food_details, food.getCategory(), grams));
+        calories.setText(getContext().getString(R.string.kcal, food.getCalories(grams)));
+        return row;
     }
 }

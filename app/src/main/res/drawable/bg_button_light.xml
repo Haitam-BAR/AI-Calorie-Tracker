@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : AI Calorie Tracker
+    Fichier : bg_button_light.xml
+    Description : Bouton vert clair.
+    Responsable : Haitam Barchichou, Maha Elhouta, Nour Labriki, Sassi Soundous
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/primary_soft" />
+    <corners android:radius="14dp" />
+</shape>

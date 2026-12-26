@@ -2,12 +2,8 @@
 <!--
     Projet : AI Calorie Tracker
     Fichier : ic_notification.xml
-    Description : Icône de notification (monochrome).
-    Responsable(s) :
-      - Haitam Barchichou
-      - Maha Elhouta
-      - Nour Labriki
-      - Sassi Soundouss
+    Description : Icône de la notification.
+    Responsable : Sassi Soundous
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"

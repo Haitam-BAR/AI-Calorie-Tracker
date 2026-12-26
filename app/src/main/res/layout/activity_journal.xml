@@ -2,117 +2,90 @@
 <!--
     Projet : AI Calorie Tracker
     Fichier : activity_journal.xml
-    Description : Journal alimentaire — sélection de la date et liste des repas (ListView).
-    Responsable(s) :
-      - Haitam Barchichou
-      - Maha Elhouta
-      - Nour Labriki
-      - Sassi Soundouss
+    Description : Écran du journal.
+    Responsable : Maha Elhouta
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
     android:orientation="vertical"
     tools:context=".activities.JournalActivity">
 
-    <include layout="@layout/view_toolbar" />
-
-    <!-- Sélecteur de date : jour précédent / date (DatePickerDialog) / jour suivant -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/screen_padding"
-        android:layout_marginEnd="@dimen/screen_padding"
-        android:layout_marginBottom="6dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <ImageButton
-            android:id="@+id/button_prev_day"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:background="@drawable/bg_icon_button"
-            android:contentDescription="@string/previous_day"
-            android:src="@drawable/ic_chevron_left"
-            app:tint="@color/text_primary" />
-
-        <LinearLayout
-            android:id="@+id/date_selector"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginEnd="10dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_card"
-            android:clickable="true"
-            android:elevation="1dp"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground"
-            android:gravity="center"
-            android:minHeight="52dp"
-            android:orientation="horizontal"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp">
-
-            <ImageView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:contentDescription="@string/cd_icon"
-                android:src="@drawable/ic_calendar"
-                app:tint="@color/primary" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/text_day_title"
-                    style="@style/Text.Subtitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textStyle="bold"
-                    tools:text="Today" />
-
-                <TextView
-                    android:id="@+id/text_day_date"
-                    style="@style/Text.Caption"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    tools:text="Sunday, 6 December" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <ImageButton
-            android:id="@+id/button_next_day"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:background="@drawable/bg_icon_button"
-            android:contentDescription="@string/next_day"
-            android:src="@drawable/ic_chevron_right"
-            app:tint="@color/text_primary" />
-    </LinearLayout>
-
-    <!-- Liste des repas et aliments : ListView + JournalAdapter (ArrayAdapter) -->
-    <ListView
-        android:id="@+id/list_journal"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:cacheColorHint="@android:color/transparent"
-        android:clipToPadding="false"
-        android:divider="@null"
-        android:dividerHeight="0dp"
-        android:layoutAnimation="@anim/layout_slide_up"
-        android:listSelector="@android:color/transparent"
-        android:paddingTop="8dp"
-        android:paddingBottom="16dp"
-        android:scrollbars="none" />
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding">
 
-    <include layout="@layout/view_bottom_nav" />
+        <!-- Choix du jour et total -->
+        <LinearLayout style="@style/Card" android:gravity="center" android:paddingTop="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/button_previous"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="@string/previous_day"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_chevron_left" />
+
+                <TextView
+                    android:id="@+id/text_date"
+                    style="@style/Text"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:textColor="@color/primary_dark"
+                    android:textStyle="bold"
+                    tools:text="Sat 26 December 2026" />
+
+                <ImageView
+                    android:id="@+id/button_next"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="@string/next_day"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <TextView android:id="@+id/text_total" style="@style/Text.Big" tools:text="887 / 1,730 kcal" />
+
+            <TextView android:id="@+id/text_macros" style="@style/Text.Label" android:layout_marginTop="4dp" tools:text="Protein 80 g · Carbs 90 g · Fat 20 g" />
+        </LinearLayout>
+
+        <TextView style="@style/Text.Label" android:layout_marginBottom="8dp" android:text="@string/journal_hint" />
+
+        <ListView
+            android:id="@+id/list_entries"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:divider="@android:color/transparent"
+            android:dividerHeight="8dp"
+            android:scrollbars="none"
+            tools:listitem="@layout/item_row" />
+
+        <TextView
+            android:id="@+id/text_empty"
+            style="@style/Text.Label"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/empty_journal"
+            android:textSize="16sp" />
+
+        <Button android:id="@+id/button_add" style="@style/GreenButton" android:layout_marginTop="8dp" android:layout_marginBottom="@dimen/space" android:text="@string/add_food" />
+    </LinearLayout>
+
+    <include layout="@layout/view_tabs" />
 </LinearLayout>

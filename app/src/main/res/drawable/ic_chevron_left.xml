@@ -3,11 +3,7 @@
     Projet : AI Calorie Tracker
     Fichier : ic_chevron_left.xml
     Description : Icône : chevron gauche.
-    Responsable(s) :
-      - Haitam Barchichou
-      - Maha Elhouta
-      - Nour Labriki
-      - Sassi Soundouss
+    Responsable : Haitam Barchichou, Maha Elhouta, Nour Labriki, Sassi Soundous
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
@@ -15,6 +11,6 @@
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:fillColor="@color/text_primary"
+        android:fillColor="@color/text_dark"
         android:pathData="M15.41,7.41L14,6l-6,6 6,6 1.41,-1.41L10.83,12z" />
 </vector>

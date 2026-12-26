@@ -3,7 +3,7 @@
 Application Android native de suivi des calories, en **Java + XML** (sans Kotlin, Compose ni WebView).
 Projet EMSI — Développement Mobile 2026-2027.
 
-Responsables : Haitam Barchichou · Maha Elhouta · Nour Labriki · Sassi Soundouss
+Responsables : Haitam Barchichou · Maha Elhouta · Nour Labriki · Sassi Soundous
 
 ## Fichier APK
 
@@ -11,7 +11,7 @@ L'APK prêt à installer se trouve ici : **[apk/AI-Calorie-Tracker.apk](apk/AI-C
 (également disponible dans la section *Releases* du dépôt).
 
 Généré depuis Android Studio : *Build → Generate Bundle(s) / APK(s) → Generate APK(s)* (variante debug, signée avec la clé de debug).
-Installation : copier l'APK sur un téléphone Android 7.0+ et l'ouvrir (autoriser l'installation depuis des sources inconnues),
+Installation : copier l'APK sur un téléphone Android 8.0+ et l'ouvrir (autoriser l'installation depuis des sources inconnues),
 ou `adb install AI-Calorie-Tracker.apk`.
 
 ## Écrans
@@ -22,7 +22,7 @@ Home (dashboard) · Food Journal · Add Food · AI Scanner (mode démo) · Stati
 
 1. Cloner le dépôt et l'ouvrir dans Android Studio.
 2. Gradle JDK : le JDK embarqué d'Android Studio (`jbr`).
-3. Lancer **Run ▶** sur un émulateur ou un téléphone Android 7.0+ (API 24+).
+3. Lancer **Run ▶** sur un émulateur ou un téléphone Android 8.0+ (API 26+).
 
 Tests unitaires : `./gradlew :app:testDebugUnitTest`
 

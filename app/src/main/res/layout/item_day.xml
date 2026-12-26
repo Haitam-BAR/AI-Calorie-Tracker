@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : AI Calorie Tracker
+    Fichier : item_day.xml
+    Description : Une ligne du tableau des 7 jours.
+    Responsable : Nour Labriki
+-->
+<TableRow xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:gravity="center_vertical"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <TextView android:id="@+id/text_day" style="@style/Text" tools:text="Mon 21" />
+
+    <ProgressBar
+        android:id="@+id/progress_day"
+        style="@style/Bar"
+        android:layout_height="14dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        tools:progress="70" />
+
+    <TextView android:id="@+id/text_calories" style="@style/Text" android:gravity="end" android:textStyle="bold" tools:text="1,640 kcal" />
+</TableRow>

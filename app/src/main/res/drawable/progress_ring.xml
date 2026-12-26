@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : AI Calorie Tracker
+    Fichier : progress_ring.xml
+    Description : Anneau de progression des calories.
+    Responsable : Haitam Barchichou
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:innerRadiusRatio="2.5" android:shape="ring" android:thicknessRatio="11" android:useLevel="false">
+            <solid android:color="@color/white_transparent" />
+        </shape>
+    </item>
+    <!-- La rotation de 270° fait partir l'anneau du haut -->
+    <item android:id="@android:id/progress">
+        <rotate android:fromDegrees="270" android:toDegrees="270">
+            <shape android:innerRadiusRatio="2.5" android:shape="ring" android:thicknessRatio="11" android:useLevel="true">
+                <solid android:color="@color/white" />
+            </shape>
+        </rotate>
+    </item>
+</layer-list>

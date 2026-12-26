@@ -2,21 +2,10 @@
 <!--
     Projet : AI Calorie Tracker
     Fichier : popup_entry.xml
-    Description : PopupMenu d'un aliment du journal.
-    Responsable(s) :
-      - Haitam Barchichou
-      - Maha Elhouta
-      - Nour Labriki
-      - Sassi Soundouss
+    Description : Menu Modifier / Copier / Supprimer.
+    Responsable : Maha Elhouta
 -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item
-        android:id="@+id/popup_edit"
-        android:title="@string/popup_edit" />
-    <item
-        android:id="@+id/popup_duplicate"
-        android:title="@string/popup_duplicate_tomorrow" />
-    <item
-        android:id="@+id/popup_delete"
-        android:title="@string/popup_delete" />
+    <item android:id="@+id/action_edit" android:title="@string/edit" />
+    <item android:id="@+id/action_delete" android:title="@string/delete" />
 </menu>

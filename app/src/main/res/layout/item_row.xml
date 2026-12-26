@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : AI Calorie Tracker
+    Fichier : item_row.xml
+    Description : Une ligne de liste (aliment ou journal).
+    Responsable : Maha Elhouta
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card"
+    android:padding="14dp">
+
+    <TextView
+        android:id="@+id/text_emoji"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_dark"
+        android:textSize="28sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="🍎" />
+
+    <TextView
+        android:id="@+id/text_name"
+        style="@style/Text"
+        android:layout_width="0dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="8dp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/text_calories"
+        app:layout_constraintStart_toEndOf="@id/text_emoji"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Apple" />
+
+    <TextView
+        android:id="@+id/text_details"
+        style="@style/Text.Label"
+        android:layout_width="0dp"
+        app:layout_constraintEnd_toEndOf="@id/text_name"
+        app:layout_constraintStart_toStartOf="@id/text_name"
+        app:layout_constraintTop_toBottomOf="@id/text_name"
+        tools:text="Fruits · 182 g" />
+
+    <TextView
+        android:id="@+id/text_calories"
+        style="@style/Text"
+        android:textColor="@color/primary_dark"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="95 kcal" />
+</androidx.constraintlayout.widget.ConstraintLayout>

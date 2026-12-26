@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : AI Calorie Tracker
+    Fichier : view_tabs.xml
+    Description : Barre d'onglets du bas.
+    Responsable : Haitam Barchichou
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="58dp"
+    android:background="@color/white"
+    android:elevation="8dp">
+
+    <TextView android:id="@+id/tab_home" style="@style/Tab"
+        android:text="@string/tab_home"
+        app:drawableTint="@color/tab_color" app:drawableTopCompat="@drawable/ic_home" />
+
+    <TextView android:id="@+id/tab_journal" style="@style/Tab"
+        android:text="@string/tab_journal"
+        app:drawableTint="@color/tab_color" app:drawableTopCompat="@drawable/ic_journal" />
+
+    <TextView android:id="@+id/tab_add" style="@style/Tab"
+        android:text="@string/tab_add"
+        app:drawableTint="@color/tab_color" app:drawableTopCompat="@drawable/ic_add" />
+
+    <TextView android:id="@+id/tab_scan" style="@style/Tab"
+        android:text="@string/tab_scan"
+        app:drawableTint="@color/tab_color" app:drawableTopCompat="@drawable/ic_scan" />
+
+    <TextView android:id="@+id/tab_stats" style="@style/Tab"
+        android:text="@string/tab_stats"
+        app:drawableTint="@color/tab_color" app:drawableTopCompat="@drawable/ic_stats" />
+
+    <TextView android:id="@+id/tab_profile" style="@style/Tab"
+        android:text="@string/tab_profile"
+        app:drawableTint="@color/tab_color" app:drawableTopCompat="@drawable/ic_profile" />
+</LinearLayout>

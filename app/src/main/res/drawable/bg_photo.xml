@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : AI Calorie Tracker
+    Fichier : bg_photo.xml
+    Description : Cadre de la photo.
+    Responsable : Sassi Soundous
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/primary_soft" />
+    <stroke android:width="2dp" android:color="@color/primary" android:dashGap="6dp" android:dashWidth="10dp" />
+    <corners android:radius="24dp" />
+</shape>
