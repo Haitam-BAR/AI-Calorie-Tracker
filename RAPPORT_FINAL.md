@@ -16,8 +16,8 @@ Package : `com.example.ai_tracker` · minSdk 26 (Android 8.0) · targetSdk 34 ·
 | Membre | Partie | Fichiers Java |
 |---|---|---|
 | Haitam Barchichou | Accueil, onglets, menu, aliments | `MainActivity`, `BaseActivity`, `Food`, `FoodDatabase` |
-| Maha Elhouta | Ajout, détail, journal | `AddFoodActivity`, `FoodDetailActivity`, `JournalActivity`, `FoodAdapter`, `EntryAdapter` |
-| Nour Labriki | Profil et statistiques | `ProfileActivity`, `StatisticsActivity`, `UserProfile`, `DayTotals` |
+| Maha Elhouta | Ajout, détail, journal | `AddFoodActivity`, `FoodDetailActivity`, `JournalActivity`, `FoodAdapter` |
+| Nour Labriki | Profil, statistiques, lignes du journal | `ProfileActivity`, `StatisticsActivity`, `UserProfile`, `DayTotals`, `EntryAdapter` |
 | Sassi Soundous | Sauvegarde, scanner, rappel | `JournalManager`, `FoodEntry`, `ScannerActivity`, `PhotoAnalyzer`, `ReminderReceiver` |
 
 ## 3. Fonctionnement

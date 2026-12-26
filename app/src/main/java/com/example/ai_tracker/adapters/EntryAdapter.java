@@ -2,7 +2,7 @@
  * Projet : AI Calorie Tracker
  * Fichier : EntryAdapter.java
  * Description : Lignes du journal.
- * Responsable : Maha Elhouta
+ * Responsable : Nour Labriki
  */
 package com.example.ai_tracker.adapters;
 
