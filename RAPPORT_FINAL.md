@@ -3,7 +3,8 @@
 Projet EMSI · Développement Mobile 2026-2027
 Responsables : Haitam Barchichou · Maha Elhouta · Nour Labriki · Sassi Soundous
 
-Application Android native en **Java + XML** (sans Kotlin, Compose, WebView ni serveur).
+Application Android native en **Java + XML** (sans Kotlin, Compose ni WebView). Elle fonctionne seule, sans serveur.
+Un backend séparé est présenté dans la partie 9.
 Package : `com.example.ai_tracker` · minSdk 26 (Android 8.0) · targetSdk 34 · compileSdk 37.
 
 ## 1. Lancer le projet
@@ -94,3 +95,26 @@ Les données de l'ancienne version ne sont pas reprises : l'application repart d
 - Photo de la galerie uniquement, pas de caméra.
 - Le rappel peut arriver avec jusqu'à 10 minutes de retard et doit être réenregistré après un redémarrage du téléphone.
 - Interface en anglais.
+- L'application n'est pas encore connectée au backend.
+
+## 9. Backend (dossier `backend`)
+
+API REST en ASP.NET Core (C#) avec Entity Framework Core et SQL Server.
+Elle reprend les fonctions de l'application, mais **les deux ne sont pas encore reliées**.
+
+- **Base `AICalorieTracker`** : 7 tables et 6 clés étrangères. `UserProfiles` et `FoodEntries` contiennent les données
+  de l'utilisateur ; `Foods`, `FoodCategories`, `Meals`, `ActivityLevels` et `Goals` sont des listes de référence.
+- **13 endpoints** : aliments, profil, journal (ajouter, lire, modifier, supprimer), résumé du jour, statistiques.
+- **Calculs** : les calories, l'objectif et les statistiques sont calculés, pas stockés.
+- **Moteur** : développé sur SQL Server 2025, en niveau de compatibilité 160 (SQL Server 2022).
+
+**Tests réellement effectués :**
+- 44 tests de l'API sur 44, avec lecture directe dans SQL Server ;
+- 435 calculs identiques à ceux du code Java ;
+- réponse 503 quand la base est inaccessible.
+
+**Non testé :** l'accès depuis un émulateur ou un téléphone, et un vrai moteur SQL Server 2022.
+
+**Limite :** l'API n'a pas d'authentification, comme l'application. Elle n'est accessible que depuis le PC.
+
+Détails : [backend/README.md](backend/README.md) et [backend/API.md](backend/API.md).

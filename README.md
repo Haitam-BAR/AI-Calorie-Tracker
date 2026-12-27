@@ -26,6 +26,16 @@ Home (dashboard) · Food Journal · Add Food · AI Scanner (mode démo) · Stati
 
 Tests unitaires : `./gradlew :app:testDebugUnitTest`
 
+## Backend
+
+Le dossier [backend](backend) contient une API REST en **ASP.NET Core (C#)** reliée à une base **SQL Server** :
+aliments, profil, journal, résumé du jour et statistiques.
+
+- Lancer l'API et créer la base : [backend/README.md](backend/README.md)
+- Liste des endpoints : [backend/API.md](backend/API.md)
+
+> L'application Android n'est pas encore connectée à cette API : elle enregistre ses données sur le téléphone.
+
 ## Documentation
 
 Le rapport complet (architecture, fonctionnalités, composants Android utilisés, tests réalisés, limites) est dans [RAPPORT_FINAL.md](RAPPORT_FINAL.md).
