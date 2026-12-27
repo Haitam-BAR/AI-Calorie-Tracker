@@ -87,7 +87,7 @@ try {
     Test-Equal "aliment 999 : 400" 400 (Send-Request POST "/profiles/$id/entries" @{ foodId = 999; date = "2026-12-26"; mealId = 1; grams = 10 }).Status
     Test-Equal "champ manquant : 400" 400 (Send-Request POST "/profiles/$id/entries" @{ foodId = 1; date = "2026-12-26"; grams = 10 }).Status
     Test-Equal "date invalide : 400" 400 (Send-Request GET "/profiles/$id/entries?date=26-12-2026x").Status
-    Test-Equal "date absente : 400" 400 (Send-Request GET "/profiles/$id/entries").Status
+    Test-Equal "sans date : tout le journal" 2 (Send-Request GET "/profiles/$id/entries").Json.Count
     Test-Equal "JSON invalide : 400" 400 (Send-Request POST "/profiles/$id/entries" "{ pas du json").Status
     Test-Equal "profil inconnu : 404" 404 (Send-Request POST "/profiles/999999/entries" @{ foodId = 1; date = "2026-12-26"; mealId = 1; grams = 10 }).Status
     Test-Equal "ligne d'un autre profil : 404" 404 (Send-Request DELETE "/profiles/999999/entries/$entry").Status
@@ -100,6 +100,16 @@ try {
     Test-Equal "7 jours" "7 2026-12-20 2026-12-26" "$($r.days.Count) $($r.days[0].date) $($r.days[6].date)"
     Test-Equal "moyenne (1650 + 352) / 2" 1001 $r.averageCalories
     Test-Equal "1 objectif atteint" 1 $r.goalsReached
+
+    Write-Host "`n--- Synchronisation"
+    $sync = '[{"foodId":1,"date":"2026-12-25","mealId":0,"grams":100},{"foodId":2,"date":"2026-12-26","mealId":3,"grams":50}]'
+    Test-Equal "remplacer le journal : 204" 204 (Send-Request PUT "/profiles/$id/entries" $sync).Status
+    Test-Equal "journal remplace dans SQL" "2 150" (Read-Sql "SELECT CONCAT(COUNT(*),' ',SUM(Grams)) FROM FoodEntries WHERE ProfileId=$id")
+    Test-Equal "aliment inconnu : 400" 400 (Send-Request PUT "/profiles/$id/entries" $sync.Replace('"foodId":2','"foodId":999')).Status
+    Test-Equal "0 g dans la liste : 400" 400 (Send-Request PUT "/profiles/$id/entries" $sync.Replace('"grams":50','"grams":0')).Status
+    Test-Equal "profil inconnu : 404" 404 (Send-Request PUT "/profiles/999999/entries" $sync).Status
+    Test-Equal "ancien journal garde apres erreur" 2 (Read-Sql "SELECT COUNT(*) FROM FoodEntries WHERE ProfileId=$id")
+    $entry = (Send-Request GET "/profiles/$id/entries?date=2026-12-25").Json[0].id
 
     Write-Host "`n--- Suppression"
     Test-Equal "suppression : 204" 204 (Send-Request DELETE "/profiles/$id/entries/$entry").Status

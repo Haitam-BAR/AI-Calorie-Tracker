@@ -9,6 +9,8 @@ package com.example.ai_tracker.models;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.example.ai_tracker.managers.ServerSync;
+
 /** Le profil de l'utilisateur, enregistré dans les SharedPreferences (clé -> valeur). */
 public class UserProfile {
 
@@ -17,6 +19,7 @@ public class UserProfile {
     // Coefficient selon l'activité : de 0 = sédentaire à 3 = très actif
     private static final double[] ACTIVITY_FACTORS = {1.2, 1.375, 1.55, 1.725};
 
+    private final Context context;
     private final SharedPreferences prefs;
 
     public String name;
@@ -33,6 +36,7 @@ public class UserProfile {
 
     /** Lit le profil. La 2e valeur de chaque get... est utilisée au premier lancement. */
     public UserProfile(Context context) {
+        this.context = context;
         prefs = context.getSharedPreferences("profile", Context.MODE_PRIVATE);
         load();
     }
@@ -51,7 +55,13 @@ public class UserProfile {
         reminderMinute = prefs.getInt("reminderMinute", 30);
     }
 
+    /** Enregistre sur le téléphone, puis prévient le serveur. */
     public void save() {
+        saveOnPhone();
+        new ServerSync(context).dataChanged();
+    }
+
+    public void saveOnPhone() {
         prefs.edit()
                 .putString("name", name)
                 .putInt("age", age)
@@ -71,6 +81,7 @@ public class UserProfile {
     public void reset() {
         prefs.edit().clear().apply();
         load();
+        new ServerSync(context).dataChanged();
     }
 
     /** Calories conseillées par jour : formule de Mifflin-St Jeor x activité + objectif. */

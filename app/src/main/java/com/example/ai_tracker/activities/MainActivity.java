@@ -13,6 +13,7 @@ import android.widget.TextView;
 
 import com.example.ai_tracker.R;
 import com.example.ai_tracker.managers.JournalManager;
+import com.example.ai_tracker.managers.ServerSync;
 import com.example.ai_tracker.models.DayTotals;
 import com.example.ai_tracker.models.UserProfile;
 
@@ -48,6 +49,12 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        showData();
+        new ServerSync(this).refresh(this, this::showData);   // puis on demande les données du serveur
+    }
+
+    /** Lit le profil et le journal du téléphone, puis remplit l'écran. */
+    private void showData() {
         UserProfile profile = new UserProfile(this);
         DayTotals totals = new JournalManager(this).getTotals(LocalDate.now().toString());
 

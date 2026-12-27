@@ -34,7 +34,8 @@ aliments, profil, journal, résumé du jour et statistiques.
 - Lancer l'API et créer la base : [backend/README.md](backend/README.md)
 - Liste des endpoints : [backend/API.md](backend/API.md)
 
-> L'application Android n'est pas encore connectée à cette API : elle enregistre ses données sur le téléphone.
+L'application envoie le profil et le journal à cette API, et relit les données du serveur en ouvrant l'accueil.
+**Le serveur est facultatif :** sans lui, l'APK fonctionne normalement avec les données du téléphone.
 
 ## Documentation
 

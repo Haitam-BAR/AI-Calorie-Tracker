@@ -33,9 +33,11 @@ public class JournalManager {
             {11, 0, 60}, {1, 1, 150}, {9, 1, 200}, {3, 2, 150}, {16, 2, 250}, {18, 3, 118}, {19, 3, 182}
     };
 
+    private final Context context;
     private final SharedPreferences prefs;
 
     public JournalManager(Context context) {
+        this.context = context;
         prefs = context.getSharedPreferences("food_journal", Context.MODE_PRIVATE);
         if (!prefs.contains(KEY)) {
             reset();   // premier lancement
@@ -45,7 +47,7 @@ public class JournalManager {
     // ----- Lecture et écriture en JSON -----
 
     /** Texte JSON -> liste d'objets. */
-    private ArrayList<FoodEntry> loadAll() {
+    public ArrayList<FoodEntry> getAll() {
         ArrayList<FoodEntry> entries = new ArrayList<>();
         try {
             JSONArray array = new JSONArray(prefs.getString(KEY, "[]"));
@@ -60,8 +62,14 @@ public class JournalManager {
         return entries;
     }
 
-    /** Liste d'objets -> texte JSON. */
+    /** Enregistre sur le téléphone, puis prévient le serveur. */
     private void saveAll(ArrayList<FoodEntry> entries) {
+        saveOnPhone(entries);
+        new ServerSync(context).dataChanged();
+    }
+
+    /** Liste d'objets -> texte JSON. */
+    public void saveOnPhone(ArrayList<FoodEntry> entries) {
         JSONArray array = new JSONArray();
         try {
             for (FoodEntry entry : entries) {
@@ -84,7 +92,7 @@ public class JournalManager {
     /** Aliments d'un jour, rangés par repas (petit-déjeuner d'abord). */
     public ArrayList<FoodEntry> getEntries(String date) {
         ArrayList<FoodEntry> result = new ArrayList<>();
-        for (FoodEntry entry : loadAll()) {
+        for (FoodEntry entry : getAll()) {
             if (entry.getDate().equals(date)) {
                 result.add(entry);
             }
@@ -104,7 +112,7 @@ public class JournalManager {
 
     /** Cherche une ligne du journal (null si elle n'existe pas). */
     public FoodEntry getEntry(int id) {
-        for (FoodEntry entry : loadAll()) {
+        for (FoodEntry entry : getAll()) {
             if (entry.getId() == id) {
                 return entry;
             }
@@ -115,7 +123,7 @@ public class JournalManager {
     // ----- Modifier : on lit tout, on change la liste, on enregistre tout -----
 
     public void add(int foodId, String date, int meal, int grams) {
-        ArrayList<FoodEntry> entries = loadAll();
+        ArrayList<FoodEntry> entries = getAll();
         entries.add(new FoodEntry(nextId(entries), foodId, date, meal, grams));
         saveAll(entries);
     }
@@ -128,7 +136,7 @@ public class JournalManager {
     }
 
     public void delete(int id) {
-        ArrayList<FoodEntry> entries = loadAll();
+        ArrayList<FoodEntry> entries = getAll();
         entries.removeIf(entry -> entry.getId() == id);
         saveAll(entries);
     }

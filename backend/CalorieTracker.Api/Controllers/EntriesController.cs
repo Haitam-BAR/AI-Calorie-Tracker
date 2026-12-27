@@ -11,18 +11,17 @@ namespace CalorieTracker.Api.Controllers;
 [Route("api/profiles/{profileId}/entries")]
 public class EntriesController(AppDbContext db) : ControllerBase
 {
-    /// <summary>Le journal d'un jour, rangé par repas.</summary>
+    /// <summary>Le journal d'un jour (ou tout le journal, sans date), rangé par repas.</summary>
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<List<EntryResponse>>> GetEntries(int profileId, [FromQuery] DateOnly? date)
     {
-        if (date == null) return Problem("Le paramètre date est obligatoire (AAAA-MM-JJ).", statusCode: 400);
         if (!await ProfileExists(profileId)) return NotFound();
 
         List<FoodEntry> entries = await EntriesOf(profileId)
-            .Where(e => e.EntryDate == date)
-            .OrderBy(e => e.MealId).ThenBy(e => e.Id)
+            .Where(e => date == null || e.EntryDate == date)
+            .OrderBy(e => e.EntryDate).ThenBy(e => e.MealId).ThenBy(e => e.Id)
             .ToListAsync();
         return entries.Select(EntryResponse.From).ToList();
     }
@@ -62,6 +61,37 @@ public class EntriesController(AppDbContext db) : ControllerBase
 
         FoodEntry created = await EntriesOf(profileId).FirstAsync(e => e.Id == entry.Id);
         return CreatedAtAction(nameof(GetEntry), new { profileId, id = entry.Id }, EntryResponse.From(created));
+    }
+
+    /// <summary>Remplace tout le journal (synchronisation avec l'application).</summary>
+    [HttpPut]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> ReplaceEntries(int profileId, List<AddEntryRequest> requests)
+    {
+        if (!await ProfileExists(profileId)) return NotFound();
+
+        List<int> knownFoods = await db.Foods.Select(f => f.Id).ToListAsync();
+        if (requests.Any(r => !knownFoods.Contains(r.FoodId)))
+        {
+            return Problem("Un des aliments n'existe pas.", statusCode: 400);
+        }
+
+        // Transaction : si l'ajout échoue, l'ancien journal n'est pas perdu
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        await db.FoodEntries.Where(e => e.ProfileId == profileId).ExecuteDeleteAsync();
+        db.FoodEntries.AddRange(requests.Select(r => new FoodEntry
+        {
+            ProfileId = profileId,
+            FoodId = r.FoodId,
+            EntryDate = r.Date,
+            MealId = r.MealId,
+            Grams = r.Grams
+        }));
+        await db.SaveChangesAsync();
+        await transaction.CommitAsync();
+        return NoContent();
     }
 
     /// <summary>Modifie le repas et la quantité.</summary>

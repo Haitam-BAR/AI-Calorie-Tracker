@@ -3,8 +3,8 @@
 Projet EMSI · Développement Mobile 2026-2027
 Responsables : Haitam Barchichou · Maha Elhouta · Nour Labriki · Sassi Soundous
 
-Application Android native en **Java + XML** (sans Kotlin, Compose ni WebView). Elle fonctionne seule, sans serveur.
-Un backend séparé est présenté dans la partie 9.
+Application Android native en **Java + XML** (sans Kotlin, Compose ni WebView). Elle fonctionne seule, et se synchronise
+avec un backend quand il est allumé (partie 9).
 Package : `com.example.ai_tracker` · minSdk 26 (Android 8.0) · targetSdk 34 · compileSdk 37.
 
 ## 1. Lancer le projet
@@ -19,7 +19,7 @@ Package : `com.example.ai_tracker` · minSdk 26 (Android 8.0) · targetSdk 34 ·
 | Haitam Barchichou | Accueil, onglets, menu, aliments | `MainActivity`, `BaseActivity`, `Food`, `FoodDatabase` |
 | Maha Elhouta | Ajout, détail, journal | `AddFoodActivity`, `FoodDetailActivity`, `JournalActivity`, `FoodAdapter` |
 | Nour Labriki | Profil, statistiques, lignes du journal | `ProfileActivity`, `StatisticsActivity`, `UserProfile`, `DayTotals`, `EntryAdapter` |
-| Sassi Soundous | Sauvegarde, scanner, rappel | `JournalManager`, `FoodEntry`, `ScannerActivity`, `PhotoAnalyzer`, `ReminderReceiver` |
+| Sassi Soundous | Sauvegarde, scanner, rappel, serveur | `JournalManager`, `FoodEntry`, `ScannerActivity`, `PhotoAnalyzer`, `ReminderReceiver`, `ServerSync` |
 
 ## 3. Fonctionnement
 
@@ -61,7 +61,7 @@ Package : `com.example.ai_tracker` · minSdk 26 (Android 8.0) · targetSdk 34 ·
 
 ## 6. Ce qui a été simplifié
 
-De 5 250 à environ 1 630 lignes de Java (en-têtes compris). Remplacé ou retiré :
+De 5 250 à environ 1 860 lignes de Java (en-têtes et liaison au serveur compris). Remplacé ou retiré :
 - vues dessinées avec Canvas et animations → `ProgressBar` ;
 - tri des aliments, unités (portion, once) et boutons + / − → quantité en grammes ;
 - objectif de calories et macros saisis à la main → toujours calculés ;
@@ -95,25 +95,35 @@ Les données de l'ancienne version ne sont pas reprises : l'application repart d
 - Photo de la galerie uniquement, pas de caméra.
 - Le rappel peut arriver avec jusqu'à 10 minutes de retard et doit être réenregistré après un redémarrage du téléphone.
 - Interface en anglais.
-- L'application n'est pas encore connectée au backend.
+- Sans compte utilisateur, une nouvelle installation crée un nouveau profil sur le serveur.
 
 ## 9. Backend (dossier `backend`)
 
 API REST en ASP.NET Core (C#) avec Entity Framework Core et SQL Server.
-Elle reprend les fonctions de l'application, mais **les deux ne sont pas encore reliées**.
+Elle est reliée à l'application par une seule classe Java, `ServerSync` :
+
+- après chaque enregistrement sur le téléphone, le profil et tout le journal sont envoyés au serveur ;
+- à l'ouverture de l'accueil, l'application relit le serveur et met l'écran à jour ;
+- si le serveur est éteint, l'application continue avec ses données, et l'envoi repart plus tard ;
+- si les deux ont changé, c'est le téléphone qui gagne ;
+- les réglages du rappel sont envoyés mais pas relus, car l'alarme appartient au téléphone.
 
 - **Base `AICalorieTracker`** : 7 tables et 6 clés étrangères. `UserProfiles` et `FoodEntries` contiennent les données
   de l'utilisateur ; `Foods`, `FoodCategories`, `Meals`, `ActivityLevels` et `Goals` sont des listes de référence.
-- **13 endpoints** : aliments, profil, journal (ajouter, lire, modifier, supprimer), résumé du jour, statistiques.
+- **14 endpoints** : aliments, profil, journal (ajouter, lire, modifier, supprimer, remplacer), résumé du jour, statistiques.
 - **Calculs** : les calories, l'objectif et les statistiques sont calculés, pas stockés.
 - **Moteur** : développé sur SQL Server 2025, en niveau de compatibilité 160 (SQL Server 2022).
 
 **Tests réellement effectués :**
-- 44 tests de l'API sur 44, avec lecture directe dans SQL Server ;
+- 50 tests de l'API sur 50, avec lecture directe dans SQL Server ;
 - 435 calculs identiques à ceux du code Java ;
-- réponse 503 quand la base est inaccessible.
+- réponse 503 quand la base est inaccessible ;
+- depuis l'application sur l'émulateur : ajout, modification, suppression, réinitialisation, retrouvés dans SQL Server ;
+- changement du nom, du poids et d'une quantité dans SQL Server : visible dans l'application ;
+- serveur éteint : l'application marche, et les changements arrivent dans SQL Server une fois le serveur rallumé ;
+- profil supprimé du serveur : recréé automatiquement.
 
-**Non testé :** l'accès depuis un émulateur ou un téléphone, et un vrai moteur SQL Server 2022.
+**Non testé :** la liaison depuis un vrai téléphone (USB), et un vrai moteur SQL Server 2022.
 
 **Limite :** l'API n'a pas d'authentification, comme l'application. Elle n'est accessible que depuis le PC.
 

@@ -11,11 +11,12 @@ Adresse de base : `http://localhost:5080/api` · Format : JSON · Dates : `AAAA-
 | POST | `/profiles` | Créer un profil | 201 |
 | GET | `/profiles/{id}` | Lire un profil, son IMC et son objectif | 200 |
 | PUT | `/profiles/{id}` | Modifier un profil | 200 |
-| GET | `/profiles/{id}/entries?date=2026-12-26` | Journal d'un jour | 200 |
+| GET | `/profiles/{id}/entries?date=2026-12-26` | Journal d'un jour (sans `date` : tout le journal) | 200 |
 | GET | `/profiles/{id}/entries/{entryId}` | Une ligne du journal | 200 |
 | POST | `/profiles/{id}/entries` | Ajouter un aliment | 201 |
 | PUT | `/profiles/{id}/entries/{entryId}` | Modifier repas et quantité | 200 |
 | DELETE | `/profiles/{id}/entries/{entryId}` | Supprimer une ligne | 204 |
+| PUT | `/profiles/{id}/entries` | Remplacer tout le journal (liste d'ajouts) | 204 |
 | DELETE | `/profiles/{id}/entries` | Vider le journal | 204 |
 | GET | `/profiles/{id}/summary?date=2026-12-26` | Mangé, objectif, reste (date facultative : aujourd'hui) | 200 |
 | GET | `/profiles/{id}/statistics?endDate=2026-12-26` | 7 jours, moyenne, objectifs atteints (date facultative) | 200 |
@@ -80,32 +81,21 @@ Statistiques (`days` contient toujours 7 jours) :
 | 500 | Erreur interne |
 | 503 | SQL Server ne répond pas |
 
-## Connecter l'application Android (à faire séparément)
+## Liaison avec l'application Android
+
+Tout est dans `ServerSync.java`. L'application utilise cinq endpoints :
+
+| Quand | Endpoint |
+|---|---|
+| Premier envoi | POST `/profiles` (l'`id` reçu est gardé sur le téléphone) |
+| Après un changement | PUT `/profiles/{id}`, puis PUT `/profiles/{id}/entries` |
+| Ouverture de l'accueil | GET `/profiles/{id}`, puis GET `/profiles/{id}/entries` |
 
 **Adresse du serveur :**
-- Émulateur : `http://10.0.2.2:5080/api` (`10.0.2.2` désigne le PC).
-- Téléphone en USB : lancer `adb reverse tcp:5080 tcp:5080`, puis utiliser `http://localhost:5080/api`.
+- Émulateur : `http://10.0.2.2:5080` (`10.0.2.2` désigne le PC). Rien à configurer.
+- Téléphone en USB : lancer `adb reverse tcp:5080 tcp:5080` ; l'application utilise `localhost`.
 
-**À prévoir côté Android :**
-1. Dans le Manifest : la permission `INTERNET`, et `android:usesCleartextTraffic="true"` sur `<application>`,
-   car Android bloque le HTTP sans chiffrement par défaut (à réserver au développement).
-2. Faire les appels hors du thread principal, sinon Android lève `NetworkOnMainThreadException`.
-3. Créer le profil au premier lancement et garder son `id` dans les SharedPreferences.
+**Côté Android :** permission `INTERNET`, HTTP autorisé seulement vers ces deux adresses
+(`network_security_config.xml`), et appels réseau hors du thread de l'écran.
 
-**Correspondance avec le code existant :**
-
-| Code Java actuel | Endpoint |
-|---|---|
-| `new UserProfile(context)` | GET `/profiles/{id}` |
-| `UserProfile.save()` | PUT `/profiles/{id}` (POST la première fois) |
-| `FoodDatabase.getAll()` | GET `/foods` |
-| `JournalManager.getEntries(date)` | GET `/profiles/{id}/entries?date=` |
-| `JournalManager.getTotals(date)` | GET `/profiles/{id}/summary?date=` |
-| `JournalManager.getEntry(id)` | GET `/profiles/{id}/entries/{entryId}` |
-| `JournalManager.add(...)` | POST `/profiles/{id}/entries` |
-| `JournalManager.update(...)` | PUT `/profiles/{id}/entries/{entryId}` |
-| `JournalManager.delete(id)` | DELETE `/profiles/{id}/entries/{entryId}` |
-| `JournalManager.reset()` | DELETE `/profiles/{id}/entries` (vide, sans données de démonstration) |
-| `StatisticsActivity.showStatistics()` | GET `/profiles/{id}/statistics` |
-
-Les identifiants des aliments, repas, activités et objectifs sont les mêmes que dans l'application.
+**Voir les échanges :** dans le Logcat d'Android Studio, filtrer sur `ServerSync`.

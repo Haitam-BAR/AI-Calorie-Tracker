@@ -1,7 +1,7 @@
 # Backend — AI Calorie Tracker
 
 API REST en **ASP.NET Core (C#)** avec **Entity Framework Core** et **SQL Server**.
-Le backend est indépendant de l'application Android, qui n'a pas été modifiée.
+L'application Android s'y connecte avec la classe `ServerSync.java`, mais fonctionne aussi sans serveur.
 
 > **Version de SQL Server.** Le moteur installé sur le PC est SQL Server **2025** Developer. La base est en
 > niveau de compatibilité 160, celui de SQL Server 2022, et les scripts n'utilisent rien de propre à 2025.
@@ -81,11 +81,12 @@ Pour un schéma : clic droit sur *Schémas de base de données* → *Nouveau sch
 
 - **Scanner** : l'analyse des couleurs se fait sur le téléphone. L'aliment trouvé s'ajoute avec `POST /entries`.
 - **Alarme du rappel** : c'est Android qui la déclenche. Le backend enregistre seulement les réglages.
-- **Données de démonstration** : elles ne sont pas dans la base. « Reset » correspond à `DELETE /entries`.
+- **Données de démonstration** : l'application les crée au premier lancement et avec « Reset », puis les envoie comme
+  les autres. Les scripts SQL n'en contiennent pas.
 - **Comptes** : l'application n'a ni inscription ni connexion, le backend non plus.
 
 ## 6. Limites
 
 - Sans connexion par mot de passe, toute personne qui atteint l'API et connaît un id peut lire ce profil.
   L'API n'écoute donc que sur le PC (`localhost`). À ne pas publier sur Internet en l'état.
-- L'application Android n'est pas encore connectée : elle enregistre toujours ses données sur le téléphone.
+- L'application envoie tout le journal à chaque changement : simple et sûr, mais peu adapté à des années de données.
