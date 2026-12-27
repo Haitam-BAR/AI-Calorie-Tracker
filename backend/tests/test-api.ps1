@@ -1,4 +1,5 @@
-﻿# Teste l'API et vérifie dans SQL Server que les données sont vraiment enregistrées.
+﻿# Responsable : Sassi Soundous
+# Teste l'API et vérifie dans SQL Server que les données sont vraiment enregistrées.
 # L'API doit être démarrée. Le profil de test est supprimé à la fin.
 param([string]$Api = "http://localhost:5080/api", [string]$SqlServer = "localhost")
 

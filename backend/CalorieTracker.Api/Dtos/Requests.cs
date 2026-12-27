@@ -1,3 +1,4 @@
+// Responsable : Sassi Soundous
 using System.ComponentModel.DataAnnotations;
 
 namespace CalorieTracker.Api.Dtos;

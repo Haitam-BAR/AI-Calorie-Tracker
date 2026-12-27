@@ -1,4 +1,5 @@
-﻿/*
+﻿-- Responsable : Sassi Soundous
+/*
   AI Calorie Tracker - Étape 3 : requêtes pour consulter la base dans SSMS.
   Sélectionner une requête puis appuyer sur F5. Aucune requête ne modifie les données.
 */

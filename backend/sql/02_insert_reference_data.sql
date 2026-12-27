@@ -1,4 +1,5 @@
-﻿/*
+﻿-- Responsable : Sassi Soundous
+/*
   AI Calorie Tracker - Étape 2 : listes de référence.
   Ce sont les vraies listes de l'application Android (47 aliments de FoodDatabase.java).
   Aucun profil ni repas fictif n'est ajouté. Peut être relancé sans danger.

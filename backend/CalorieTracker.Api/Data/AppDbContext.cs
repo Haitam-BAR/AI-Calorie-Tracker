@@ -1,3 +1,4 @@
+// Responsable : Sassi Soundous
 using CalorieTracker.Api.Models;
 using Microsoft.EntityFrameworkCore;
 

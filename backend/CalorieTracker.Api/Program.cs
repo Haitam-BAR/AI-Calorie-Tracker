@@ -1,3 +1,4 @@
+// Responsable : Sassi Soundous
 using CalorieTracker.Api.Data;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.Data.SqlClient;

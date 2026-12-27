@@ -58,7 +58,7 @@ public class UserProfile {
     /** Enregistre sur le téléphone, puis prévient le serveur. */
     public void save() {
         saveOnPhone();
-        new ServerSync(context).dataChanged();
+        new ServerSync(context).dataChanged();   // partie de Soundous : envoi au serveur
     }
 
     public void saveOnPhone() {
@@ -81,7 +81,7 @@ public class UserProfile {
     public void reset() {
         prefs.edit().clear().apply();
         load();
-        new ServerSync(context).dataChanged();
+        new ServerSync(context).dataChanged();   // partie de Soundous : envoi au serveur
     }
 
     /** Calories conseillées par jour : formule de Mifflin-St Jeor x activité + objectif. */

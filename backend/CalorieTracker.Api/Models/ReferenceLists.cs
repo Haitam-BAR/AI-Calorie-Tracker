@@ -1,3 +1,4 @@
+// Responsable : Sassi Soundous
 namespace CalorieTracker.Api.Models;
 
 // Listes fixes de l'application (tables de référence)

@@ -1,3 +1,4 @@
+// Responsable : Sassi Soundous
 namespace CalorieTracker.Api.Models;
 
 /// <summary>Un aliment. Les valeurs nutritionnelles sont pour 100 g.</summary>

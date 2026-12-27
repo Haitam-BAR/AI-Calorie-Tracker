@@ -1,3 +1,4 @@
+// Responsable : Sassi Soundous
 namespace CalorieTracker.Api.Models;
 
 /// <summary>Le profil d'un utilisateur. L'objectif de calories n'est pas stocké : il est calculé.</summary>

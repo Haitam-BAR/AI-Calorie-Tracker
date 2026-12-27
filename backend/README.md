@@ -1,5 +1,7 @@
 # Backend — AI Calorie Tracker
 
+Responsable : Sassi Soundous
+
 API REST en **ASP.NET Core (C#)** avec **Entity Framework Core** et **SQL Server**.
 L'application Android s'y connecte avec la classe `ServerSync.java`, mais fonctionne aussi sans serveur.
 

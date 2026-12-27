@@ -50,7 +50,7 @@ public class MainActivity extends BaseActivity {
     protected void onResume() {
         super.onResume();
         showData();
-        new ServerSync(this).refresh(this, this::showData);   // puis on demande les données du serveur
+        new ServerSync(this).refresh(this, this::showData);   // partie de Soundous : données du serveur
     }
 
     /** Lit le profil et le journal du téléphone, puis remplit l'écran. */

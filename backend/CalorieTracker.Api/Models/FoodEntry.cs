@@ -1,3 +1,4 @@
+// Responsable : Sassi Soundous
 namespace CalorieTracker.Api.Models;
 
 /// <summary>Une ligne du journal : un aliment mangé un jour, à un repas, dans une quantité.</summary>

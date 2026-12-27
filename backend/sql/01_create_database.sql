@@ -1,4 +1,5 @@
-﻿/*
+﻿-- Responsable : Sassi Soundous
+/*
   AI Calorie Tracker - Étape 1 : création de la base et des tables.
   Peut être relancé sans danger : rien n'est supprimé, seul ce qui manque est créé.
 */
